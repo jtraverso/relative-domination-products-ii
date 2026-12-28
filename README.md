@@ -2,7 +2,7 @@
 
 **Juan Pablo Traverso Gianini · Preprint 1.0 · December 27, 2026**
 
-[github.com/jtraverso/relative-domination-products-ii](https://github.com/jtraverso/relative-domination-products-ii) · [DOI 10.5281/zenodo.25701212](https://doi.org/10.5281/zenodo.25701212)
+[github.com/jtraverso/relative-domination-products-ii](https://github.com/jtraverso/relative-domination-products-ii) · [alphaXiv](https://www.alphaxiv.org/abs/2612.relative-domination-cartesian-products) · [DOI 10.5281/zenodo.25701212](https://doi.org/10.5281/zenodo.25701212)
 
 The version DOI is reserved. The Zenodo record will resolve after deposit.
 
