@@ -1,0 +1,704 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[american]{babel}
+\usepackage{microtype,parskip}
+\usepackage{graphicx,float,caption}
+\usepackage{booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{xurl}
+\usepackage{hyperref,bookmark}
+\usepackage{etoolbox,needspace}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{3em}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{4\baselineskip}}{}{}
+\captionsetup{font=small,labelfont=bf}
+\urlstyle{same}
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small \RunningTitle}
+\fancyhead[R]{\small \EditionLabel}
+\fancyfoot[C]{\thepage}
+\definecolor{linkink}{RGB}{31,76,102}
+\hypersetup{colorlinks=true,urlcolor=linkink,linkcolor=linkink,citecolor=linkink,pdfauthor={Juan Pablo Traverso Gianini},pdflang=en-US,pdftitle={Relative domination in Cartesian products at ranks four and five}}
+
+\definecolor{ink}{HTML}{19334B}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\RunningTitle}{Relative domination at ranks four and five}
+\newcommand{\EditionLabel}{Preprint 1.0}
+\newtheoremstyle{series}{.6em}{.5em}{\normalfont}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{series}
+\newtheorem{auxlem}{Auxiliary Lemma}
+\renewcommand{\theauxlem}{\Alph{auxlem}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\G}{\Gamma}
+\newcommand{\sq}{\mathbin{\square}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\setm}{\setminus}
+\newcommand{\cert}[1]{{\ttfamily #1}}
+\title{Relative domination in Cartesian products\\at ranks four and five}
+\author{Juan Pablo Traverso Gianini\\\small Independent researcher, Santiago, Chile\\\small\href{mailto:jtraverso@gmail.com}{jtraverso@gmail.com}\quad\href{https://orcid.org/0009-0003-6068-4096}{ORCID 0009-0003-6068-4096}}
+\date{\small Domination in Cartesian Products \enspace·\enspace Paper II\\[3pt]Preprint 1.0 \enspace·\enspace December 27, 2026\\[3pt]\href{https://github.com/jtraverso/relative-domination-products-ii}{github.com/jtraverso/relative-domination-products-ii}\\[2pt]\href{https://doi.org/10.5281/zenodo.25701212}{DOI 10.5281/zenodo.25701212}}
+\begin{document}
+\selectlanguage{american}
+\raggedbottom
+\maketitle
+\begin{abstract}
+Suppose four closed neighborhoods are needed to cover nine specified vertices of a graph. How many centers are needed when those vertices are required in each of several columns of a Cartesian product? For any finite column set $R$ in the second factor $H$, at least $4\gamma_H(R)$ centers are necessary, even when centers outside the nine rows are available. The same bound holds if the nine vertices require more than four centers. For a fixed system of eleven rows, the corresponding bound with coefficient five holds under arbitrary additions of exterior profiles exactly when no four profiles cover the rows. On the unextended system the largest fair reception on the target rows has size four, and its fractional relaxation has value $39/8$. A projection that uses the real rows selected in neighboring columns attains five. Both product bounds admit a sharp correction for incomplete coverage.
+\end{abstract}
+
+\noindent\textbf{2020 MSC.} 05C69, 05C76. \quad\textbf{Keywords.} relative domination, Cartesian products, fair reception, fractional covering.
+
+\section{Dominating a rectangle}
+
+This is the second paper in the series \emph{Domination in Cartesian Products}. Paper I \cite{first} asked when one stock of placements pays for two demands, each with its own set of columns. For disjoint pairs, the answer requires the exclusion of a common center and balance of two signed graphs. Here a single demand prescribes a rectangle. Can the cost of covering its rows in one column be charged in full for each unit of the domination number of its columns?
+
+A center outside the target rows can cover several of them in its own column. In an adjacent column it reaches none of them. This asymmetry is the main obstacle to counting the two costs together.
+
+Let $G$ and $H$ be simple graphs. Think of $V(G)\times V(H)$ as a grid with rows indexed by $V(G)$ and columns by $V(H)$. For a finite set $U\subseteq V(G)$, write
+\[
+ \gamma_G(U)=\min\{|D|:D\subseteq V(G),\ D\text{ finite},\ U\subseteq N_G[D]\},
+\]
+where $N_G[D]$ is the union of the closed neighborhoods of the vertices in $D$. The centers in $D$ may lie anywhere in the graph. For finite sets $U\subseteq V(G)$ and $R\subseteq V(H)$, put
+\[
+ \G(U,R)=\gamma_{G\sq H}(U\times R).
+\]
+A center $(v,h)$ serves $(x,c)$ horizontally when $h=c$ and $x\in N_G[v]$. It serves the cell vertically when $v=x$ and $h$ is adjacent to $c$. The cell of the center itself is counted horizontally.
+
+\begin{thm}[Nine target rows]\label{nine}
+Suppose $U$ contains a set $X$ of nine vertices with $\gamma_G(X)\ge4$. Then for every finite $R\subseteq V(H)$,
+\[
+                         \G(U,R)\ge4\gamma_H(R).
+\]
+\end{thm}
+
+Neither $G$ nor $H$ need be finite. The hypothesis concerns the cost of covering $X$ in $G$. Passing to the induced graph on $X$ would discard the exterior centers whose contribution is at issue. If $|U|\ge9$, any smaller witness of cost at least four can be enlarged to nine rows inside $U$, since adding rows cannot decrease the covering number. The theorem makes no assertion for $|U|<9$.
+
+For finite graphs, write $\gamma(G)=\gamma_G(V(G))$. Vizing's conjecture \cite{vizing} asks whether $\gamma(G\sq H)\ge\gamma(G)\gamma(H)$ always holds. See Brešar et al. \cite{survey} for a survey. Brešar \cite{three} treated two factors of domination number three, and Sun \cite{sun} proved the bound when one factor has domination number three. Brešar \cite{newproof} later gave another proof of the latter result. Hartnell and Rall \cite{packing} proved it when the domination number of a factor exceeds its $2$-packing number by one. The packing argument in Section~4 uses three rows with pairwise disjoint closed neighborhoods, allowing centers outside the target.
+
+\emph{Full targets.} If $\gamma(G)=4$ and nine vertices of $G$ require four centers, Theorem~\ref{nine} with both targets full gives Vizing's inequality for $G$ and every finite $H$. The order of $G$ is unrestricted, but the nine-vertex witness is essential to this deduction. Han \cite{han} covers all factors of domination number four through order eleven. Doublet \cite[Theorems 1.1 and 1.3]{doublet} extends this to order twelve and proves $\gamma(G\sq H)\ge16$ whenever both domination numbers are at least four. The relative statement here addresses the cost of prescribed subsets and does not settle Vizing's conjecture.
+
+The formulation with unrestricted centers and partial targets also appears in Yu \cite[Section 1.2]{yu}. Brešar and Rall \cite{fair} introduced fair reception. Colored cells and projection counts appear in Brešar et al. \cite{framework}. Wu and Peng \cite{wp} study column capacities and monotone palettes, and Han \cite{han} studies fractional reception and certificates for domination number four. In the projection below, a column can change the color it gives up in response to its neighbors.
+
+The second result fixes the incidence pattern on eleven rows and varies the available exterior centers. The one-column covering number again decides the product bound. This example also separates three ways of counting columns. The best integral and fractional receptions on the rows give four and $39/8$, respectively. The product coefficient is five. The difference comes into focus at a column that can give up either of two colors. The choice depends on which colors its neighbors already supply.
+
+\section{Profiles and the one-column test}
+
+Let $X$ be a finite set of rows. A \emph{real} provider $i\in X$ has a profile $P_i\subseteq X$ containing $i$. An \emph{exterior} provider $j\in Y$ has a profile $P_j\subseteq X$. The index sets are disjoint. A real provider placed at $v$ serves $P_i$ in column $v$ and its own row $i$ in adjacent columns. An exterior provider serves only its profile in column $v$. In a graph the profile of a vertex $u$ is $N_G[u]\cap X$.
+
+A \emph{stock} $S$ is a finite set of placements. Write $I_v$ and $J_v$ for its real and exterior selections in column $v$. For a selection $a=(I,J)$ put
+\[
+ P(a)=\bigcup_{i\in I\cup J}P_i,\qquad w(a)=|I|+|J|,\qquad e(a)=|J|.
+\]
+Write $a_v=(I_v,J_v)$. The stock is feasible for $R$ if
+\begin{equation}\label{service}
+ X=P(a_v)\cup\bigcup_{u\sim v}I_u\qquad(v\in R).
+\end{equation}
+For $Z\subseteq X$, let $\rk(Z)$ be the minimum number of profiles covering $Z$. Say that the system has \emph{coefficient} $p$ if every feasible stock for every $H,R$ satisfies
+\begin{equation}\label{bound}
+                        |S|\ge p\gamma_H(R).
+\end{equation}
+It is enough to prove this for finite $H$. Restrict $H$ to the targets and the columns used by $S$. This preserves service and can only increase the minimum cost of dominating $R$. Taking a single target in a one-vertex graph shows that $\rk(X)\ge p$ is necessary.
+
+\begin{thm}[One-column tests]\label{tests}
+The following statements hold.
+\begin{enumerate}
+\item On nine rows, suppose the real profiles are symmetric ($i\in P_j\iff j\in P_i$). The system has coefficient four if and only if $\rk(X)\ge4$, with arbitrary exterior providers.
+\item On $X=\{0,\ldots,10\}$, encode a profile $P$ by $\sum_{i\in P}2^i$. Fix the following real and exterior profiles, in that order.
+\begin{equation}\label{masks}
+\begin{aligned}
+ &(15,39,7,25,24,98,96,384,384,512,1024),\\
+ &(640,1280,1040,576,193,316).
+\end{aligned}
+\end{equation}
+For every extension by exterior profiles, coefficient five holds if and only if $\rk(X)=5$.
+\end{enumerate}
+\end{thm}
+
+The base in \eqref{masks} arose by keeping the common profiles in a family of eleven-row examples and asking which further exterior profiles could be admitted. Its real graph starts with a triangle on $0,1,2$. Attach the paths $0,3,4$ and $1,5,6$, then add the disjoint edge $78$ and two isolates $9,10$. In order, the six exterior traces are
+\[
+ \{7,9\},\quad\{8,10\},\quad\{4,10\},\quad\{6,9\},\quad
+ \{0,6,7\},\quad\{2,3,4,5,8\}.
+\]
+Rows 7 and 8 have identical real profiles but different exterior neighbors. Their positions in the same column are interchangeable for horizontal coverage. In adjacent columns the two rows supply different cells.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.86cm,vertex/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=5.4mm,font=\small},edge/.style={draw=ink,line width=.8pt}]
+\foreach \i/\x/\y in {0/2/1.5,1/4/1.5,2/3/2.7,3/1/1.5,4/0/1.5,5/5/1.5,6/6/1.5,7/1/0,8/2/0,9/4/0,10/5/0}
+  \node[vertex] (a\i) at (\x,\y) {\i};
+\foreach \i/\j in {0/1,1/2,2/0,0/3,3/4,1/5,5/6,7/8}
+  \draw[edge] (a\i)--(a\j);
+\node[font=\small] at (3,-.85) {(a) Eleven target rows};
+\begin{scope}[xshift=7.25cm]
+\foreach \i/\x/\y in {0/2.2/1.35,1/3.6/2.7,2/3.6/1.35,3/3.6/0,4/1.1/1.35,7/0/1.35,5/5.35/2.35,6/5.35/.35}
+  \node[vertex] (b\i) at (\x,\y) {\i};
+\foreach \i/\j in {0/1,0/2,0/3,0/4,4/7,1/5,1/6,2/5,2/6,3/5,3/6}
+  \draw[edge] (b\i)--(b\j);
+\node[font=\small] at (2.68,-.85) {(b) Eight rows outside the isolate};
+\end{scope}
+\end{tikzpicture}
+\caption{Real adjacencies in the two systems. Panel (a) shows the base in \eqref{masks}. Panel (b) shows the final case of Lemma~\ref{matrix}, with the isolated row $x$ omitted. Exterior profiles are specified separately.}
+\label{graphs}
+\end{figure}
+
+Only the trace on $X$ matters for an exterior provider. Equal exterior traces can be identified, and an exterior copy of a real profile can be replaced by the corresponding real row. Merging repeated positions preserves service and cannot increase cost. Since $X$ is finite, even infinitely many indices give only finitely many distinct traces. In the second assertion the profiles $15,39,384,1040,576$ already cover $X$.
+
+\begin{proof}[Proof of Theorem~\ref{nine} from Theorem~\ref{tests}]
+Use the nine vertices of the witness as real rows and all remaining vertices of $G$ as exterior providers. Symmetry follows from adjacency in $G$. The rank is $\gamma_G(X)$ because the profiles include the traces of all centers. Every set dominating $U\times R$ satisfies \eqref{service} on $X$. Apply the first assertion.
+\end{proof}
+
+The graph interpretation of the second assertion also allows several vertices to carry the same label. Label the vertices of $G$ by providers. For each $x\in X$ require a vertex $u_x\in U$ labeled $x$ such that every vertex of $N_G[u_x]$ has a label whose profile contains $x$. Project each center to its label in the same column. Horizontal service at $u_x$ survives by hypothesis, and vertical service there projects to the real label $x$. Thus rank five in the indicated system gives $\G(U,R)\ge5\gamma_H(R)$.
+
+\section{A projection using neighboring columns}
+
+Fix a positive integer $p$ and a coloring of the rows by a set $\CC$ of $p$ colors. If each column $v$ displays at most $w(a_v)$ colors and every target sees all colors in its closed neighborhood, then \eqref{bound} follows. Indeed, the columns displaying any one color dominate $R$. Summing their sizes counts at most $|S|$ displays.
+
+The next criterion tests which colors a column can afford to lose. The eleven-row proof uses it directly. The nine-row proof also uses exchanges in which several columns share the cost.
+
+\subsection{Which columns and edges need to be tested?}
+
+For a selection $a=(I,J)$ and a set $M$ of rows supplied from outside the column, impose two tests.
+\begin{enumerate}
+\item Each $i\in I$ covers a row other than $i$ outside $M$ that no other selected provider covers.
+\item For every nonempty $L\subseteq J$, the rows covered by $L$ and missed by both $M$ and the remaining selection cannot be covered by $|L|$ or fewer real profiles.
+\end{enumerate}
+A \emph{state} passes both tests for $M=\varnothing$ and has weight less than $p$. Two states $a,b$ are \emph{compatible} if
+\[
+ w(a)+e(b)<p,\qquad w(b)+e(a)<p,
+\]
+each passes both tests with the other's real selection as $M$, and at least one real selection contains a row missed horizontally at the other state.
+
+\begin{lem}[Normalization]\label{normal}
+If \eqref{bound} fails, there is a finite counterexample whose target columns are states and whose adjacent target columns are compatible. Moreover, at every column $v$, including nontargets,
+\begin{equation}\label{cut}
+              w(a_v)+\sum_{u\sim v} e(a_u)<p .
+\end{equation}
+\end{lem}
+\begin{proof}
+Minimize successively the total cost, the number of exterior placements, the number of real placements in target columns, and the number of edges between targets. The right graph and its targets may vary.
+
+Fix $v$. Remove the targets in $N_H[v]$, the real placements at $v$, and all exterior placements in $N_H[v]$. The remaining stock is feasible for the remaining targets. Adding $v$ to any set dominating those targets suffices for the original ones. If the deletion saved at least $p$ placements, it would give a smaller counterexample. The number deleted is exactly the left side of \eqref{cut}.
+
+At a target $v$ take $M=\bigcup_{u\sim v}I_u$. If the first test fails at $i$, move that placement to a new nontarget vertex adjacent precisely to the old vertices in $N_H[v]$. The new placement supplies row $i$ at every target where it was needed. The new vertex can be replaced by $v$ in any dominating set for $R$, so this move preserves the domination number and improves the third minimum. If the second test fails, replace the indicated exterior placements by the real ones. This improves the first or second minimum. The tests continue to hold when $M$ shrinks.
+
+Finally, if neither real selection on a target edge supplies a row missed at the opposite end, deleting the edge preserves feasibility. The domination number cannot decrease. This contradicts the last minimum.
+\end{proof}
+
+\subsection{The colors a receiver must protect}
+
+For a set of rows $Z$, write $\chi(Z)$ for the set of its colors. Define
+\[
+ O_a=\chi(I),\qquad M_a=\chi(X\setm P(a)),\qquad
+ F_a=\CC\setm(O_a\cup M_a).
+\]
+The colors in $O_a$ are occupied. Each color in $M_a$ must occur in a neighboring real selection. A color in $F_a$ is unoccupied but all its rows are covered horizontally. Call $a$ \emph{exceptional} if $|O_a|+|F_a|>w(a)$.
+
+Suppose that for each exceptional state $a$ and each $N$ with
+\[
+                    M_a\subseteq N\subseteq M_a\cup O_a
+\]
+a color $s(a,N)\in O_a\cap N$ has been chosen. This requires $O_a\cap M_a\ne\varnothing$ for every exceptional state, as is seen by taking $N=M_a$. At a receiving state $b$, consider any $t\subseteq F_b$ with $|O_b|+|t|\le w(b)$. Choose a palette $Q=Q(b,t)$ containing $O_b\cup t$ with $|Q|\le w(b)$.
+
+For $c\notin Q$, let $\PP_c$ consist of the exceptional states $a$ compatible with $b$ that satisfy
+\begin{equation}\label{pool}
+\begin{aligned}
+ &F_a\cap Q=\varnothing,\qquad O_a\cap t=\varnothing,\\
+ &M_a\cup O_b\subseteq N\subseteq M_a\cup O_a
+       \quad\text{and}\quad s(a,N)=c\quad\text{for some }N.
+\end{aligned}
+\end{equation}
+These states could supply $c$ and then give it up. Write $I_a$ for the real selection of $a$ and $X_c$ for the rows of color $c$.
+
+\begin{thm}[Projection criterion]\label{projection}
+Suppose the choices above can be made with the following properties.
+\begin{enumerate}
+\item Every exceptional state satisfies $O_a\cap M_a\ne\varnothing$ and $|O_a|+|F_a|=w(a)+1$.
+\item If compatible exceptional states satisfy $O_a\cap F_b=O_b\cap F_a=\varnothing$, then $|F_a\cap F_b|\ge2$.
+\item For every receiver, every eligible $t$, and every $c\notin Q$, either $\PP_c$ is empty or
+\begin{equation}\label{union}
+            X_c\setm P(b)\not\subseteq \bigcup_{a\in\PP_c} I_a .
+\end{equation}
+\end{enumerate}
+Then the system has coefficient $p$.
+\end{thm}
+\begin{proof}
+In a counterexample as in Lemma~\ref{normal}, let $N_v$ be the occupied colors in the open neighborhood of $v$ and put $U_v=\CC\setm(O_{a_v}\cup N_v)$. At a target, $M_{a_v}\subseteq N_v$ by feasibility, so $U_v\subseteq F_{a_v}$. A target is deficient if $|O_{a_v}|+|U_v|>w(a_v)$. At such a vertex the state is exceptional and $U_v=F_{a_v}$ by the first condition. Hence $N_v$ is disjoint from $F_{a_v}$, so $M_{a_v}\subseteq N_v\subseteq M_{a_v}\cup O_{a_v}$. This makes $N_v$ an allowed argument of $s$.
+
+At each nondeficient target use $Q(a_v,U_v)$. At nontargets retain the occupied colors. Each deficient target will omit one color from $O_{a_v}\cup U_v$.
+
+First consider deficient targets with a deficient neighbor. Adjacent deficient targets satisfy the second condition because an occupied color at one end cannot be unseen at the other. They can choose omissions in $U_v$ so that a neighbor retains the omitted color. To see this, take a largest subset with such choices and witnesses inside the subset. For an unassigned vertex, take a deficient neighbor. If that neighbor is assigned, omit a common unseen color different from its omission. If both are unassigned, give them two distinct common unseen colors to omit. Either extension contradicts maximality.
+
+At a deficient target with no deficient neighbor, omit a color of $U_v$ displayed by a neighbor if possible. Otherwise omit $s(a_v,N_v)$. The latter color is occupied at a neighbor, which retains it. These rules ensure that each deficient target sees all colors. In particular, a deficient target that drops an occupied color has no deficient neighbor.
+
+Now suppose a nondeficient target $v$ fails to see $c$. Since $c$ belonged neither to its occupied colors nor to $U_v$, some neighbor originally occupied $c$. A nontarget retains all its occupied colors, as does a nondeficient target. Every neighbor originally occupying $c$ is therefore a deficient target compatible with $v$ by Lemma~\ref{normal}. It gave up $c$ by the last rule. Its free colors avoid $Q(a_v,U_v)$, for otherwise it would have omitted a free color. The other conditions in \eqref{pool} follow from adjacency. Hence the pool is nonempty. A row witnessing \eqref{union} needs vertical service by \eqref{service}. Its supplier occupies $c$ but cannot belong to the pool, a contradiction. Counting displays completes the proof.
+\end{proof}
+
+\section{Reducing the nine-row problem}
+
+The proof of the first assertion of Theorem~\ref{tests} is computer-assisted. Its finite part concerns the left side alone. In particular, the proof never places a bound on the number of columns. The plan is to enlarge the available profiles until the covering rank is exactly four, then use the number of real isolates to select a certificate. Each certificate either constructs a projection for all right factors or reduces the remaining real incidences to a smaller list. Section~\ref{last} follows the last matrix through the argument.
+
+\subsection{Saturation and packing}
+
+Keep the real profiles $P_i$ and let $\LL$ be the family of distinct available traces, including all real profiles. Call the resulting pair a \emph{frame}. A frame is valid if the real incidence is reflexive and symmetric and $\rk(X)\ge4$. Enlarge the real profiles and the family $\LL$ simultaneously under inclusion to obtain a maximal valid frame, called saturated. There are only finitely many choices. Any stock feasible before enlargement remains feasible afterward, with the original real labels. An enlarged system may use exterior copies of all traces in $\LL$.
+
+In a saturated frame,
+\begin{equation}\label{sat}
+             s\in\LL\quad\Longleftrightarrow\quad
+                         \rk(X\setm s)\ge3 .
+\end{equation}
+Indeed, if $s$ is present, two further traces cannot complete a cover. If $s$ is absent, adjoining it makes a cover of size at most three possible. That cover must use $s$. In particular, $\LL$ is closed under taking subsets. A missing real edge $ij$ is impossible if $P_i\cup\{j\}$ and $P_j\cup\{i\}$ both belong to $\LL$, since it could be inserted while keeping $\LL$ fixed.
+
+\begin{lem}[Three separated rows]\label{packing}
+If a valid frame has three rows such that every trace meets at most one of them, it has coefficient four.
+\end{lem}
+\begin{proof}
+Call the three rows anchors. Initially display at each column the anchors covered horizontally. Each placement accounts for at most one of them. Give a fourth color to every column with a spare slot. Among the targets that still cannot see this color choose a maximal independent set $I$.
+
+At $v\in I$, adjoin temporarily the real profiles of the anchors not reached horizontally. The resulting list has at most three profiles, so it misses a row $y$. Some neighbor $u$ selects real row $y$. Since $u$ has no spare slot, $P_y$ meets an anchor $i$. By symmetry $y\in P_i$. Therefore $i$ was reached at $v$, since otherwise $P_i$ was adjoined. Also $v$ did not select $i$ itself.
+
+At $v$ replace the display of $i$ by the fourth color. The neighbor $u$ keeps $i$ by independence. A target missing $i$ horizontally still has a neighbor selecting real row $i$, and this display was never exchanged. Thus all anchor colors remain visible. Maximality of $I$ gives visibility of the fourth color.
+\end{proof}
+
+Saturation also explains why a theorem for rank exactly four can handle higher ranks. Choose an inclusion-maximal trace $s$ and a row $y$ outside it. The trace $s\cup\{y\}$ is absent, so two traces cover its complement. Together with $s$ and $P_y$ they give a cover of size at most four. Thus a saturated frame has rank exactly four.
+
+To realize it in a graph, start with the prescribed real incidences. Add one exterior vertex for each trace $s\in\LL$ and join it to the rows in $s$. The target set $X$ then has relative domination number four. Each placement in the frame gives a graph placement with the same service on the targets. This is the passage between the graph and frame statements used in the finite reduction.
+
+A real isolate is a row $x$ with $P_x=\{x\}$. Two real isolates cannot share a trace in a saturated frame, by the missing-edge test. Lemma~\ref{packing} therefore handles three or more isolates. Without three separated rows, every trace on nine rows has size at most five. Otherwise its complement has at most three rows and rank at least three by \eqref{sat}. It must consist of three separated rows.
+
+\subsection{Private rows and the single isolate}
+
+On the nonisolated rows choose a minimum cover by real profiles. Among such covers choose one whose set $D$ of centers has as many members as possible adjacent to another member. Each center $i$ has a private row outside $D$, that is, a row reached by $i$ and by no other center in $D$. Indeed, if $i$ has none, minimality implies that $i$ has no neighbor in $D$. Replace it by any neighbor outside $D$. That neighbor was already reached by a retained center, and it covers $i$. No previous adjacency among retained centers has been lost, a contradiction.
+
+Write $a$ for the number of isolates, $d=|D|$, and $b$ for the number of rows left after setting aside the isolates, centers, and one private row per center. The private rows are distinct. Thus $a+d\ge4$ and $a+2d+b=9$. For $a\le2$ the possibilities for $(d,b)$ are
+\[
+ \begin{array}{c|ccc}
+ a & 0 & 1 & 2\\ \hline
+ (d,b)&(4,1)&(3,2),\ (4,0)&(2,3),\ (3,1).
+ \end{array}
+\]
+
+If $x$ is the only isolate, split the other eight rows into a set $K$ and a remaining set $T$, called the tail. Put
+\[
+ K=\{y\ne x:\{x,y\}\in\LL\},\qquad T=X\setm(K\cup\{x\}).
+\]
+No trace through $x$ meets $T$. Each pair in $T$ has a common supplier, since otherwise it forms a separated triple with $x$.
+
+\begin{lem}[Complementary traces]\label{dual}
+In a saturated frame, for $x\notin s$,
+\[
+                s\cup K\in\LL\quad\Longleftrightarrow\quad
+                          T\setm s\notin\LL .
+\]
+\end{lem}
+\begin{proof}
+If both traces were available, adjoining $\{x\}$ would give a cover of size at most three. If $s\cup K$ is absent, two traces cover its complement by \eqref{sat}. One covers $x$, so the other covers $T\setm s$. Use downward closure.
+\end{proof}
+
+\subsection{Three ways to finish a frame}
+
+Call a set \emph{supported} if one trace contains it. The following reductions state what the finite tests can use without knowing the complete list of exterior traces. The arguments for Auxiliary Lemmas A–C outline the reductions. The accompanying Lean proofs verify the local exchanges and the remaining finite cases.
+
+\begin{auxlem}[A closed region]\label{region}
+In a saturated frame with an isolate $x$, suppose some nonempty supported set $Z$ outside $x$ has no real edge leaving it. Then the system has coefficient four.
+\end{auxlem}
+\begin{proof}[Reduction to the two-block exchange]
+The sets $\{x\}$ and $Z$ are disjoint supported regions. Each induces a clique, since a missing edge inside a region could be inserted by downward closure and saturation. Moreover, each region is itself a trace. The union of the two regions cannot be a trace, since each real profile in either region could then be extended across the cut. Thus two traces cover the remaining rows by \eqref{sat}. The two-block exchange treats each region as one color. When this color is needed and no row of the region is selected, only exterior placements can cover the region horizontally. Completing the other colors with one supplier apiece bounds this charge by the number of exterior placements. The exchange for the remaining two colors is the one used for two isolates below. Treating the two regions together ensures that a trace meeting both is charged only within the joint budget.
+\end{proof}
+
+\begin{auxlem}[Four supported classes]\label{guard}
+In a valid frame partition the rows into four supported classes. Suppose each class induces a clique or has a row with no real neighbor outside the class. For every set $I$ of fewer than four nonisolated real rows, count once each class that meets $I$ or is contained in $\bigcup_{i\in I}P_i$. If the count is at most $|I|$ for every such $I$, the system has coefficient four.
+\end{auxlem}
+\begin{proof}[Projection argument]
+In a normalized counterexample charge a column for the classes it occupies or covers horizontally. The test rules out an excess with real placements alone at a target. A column with exterior placements alone can pay by completing a cover with one supplier per remaining class. For a mixed column over budget retain only colors represented by a selected real row whose profile stays inside its class or covers it. To count these colors, replace each profile of the first kind by a supplier of its class. No covered row is lost. The rank test now pays for the retained colors together with the horizontally complete classes.
+
+The local verification uses the internal row or the clique to check the requests that still need a display. Its only joint charge arises when an overbudget column has a neighbor with an exterior placement. In that case it has weight two, keeps no color, and has just one such neighbor. Group the columns at that neighbor. Four slots pay for all colors. In a group of cost three, requesting all four would force the three placements to cover all rows horizontally between them. A missing row would require another donor that dropped its color, contrary to the uniqueness condition. The grouping argument is given explicitly in Section~\ref{joint}. The local checks cover both types of class.
+\end{proof}
+
+\begin{auxlem}[One isolate]\label{tail}
+Suppose a saturated nine-row frame has a unique isolate $x$ and no three separated rows. Each of the following conditions suffices for coefficient four.
+\begin{enumerate}
+\item The tail $T$ requires at least three traces.
+\item The tail has at most two rows.
+\item The other eight rows induce a cycle.
+\end{enumerate}
+\end{auxlem}
+\begin{proof}[Computer-assisted proof]
+In the first case reserve the placements reaching $x$ horizontally. Their columns dominate $R$, since vertical service to $x$ comes from a real placement at $x$. None of these placements can supply $T$. The three-color proof on the remaining rows gives the other $3\gamma_H(R)$ placements. For tails of up to six rows it uses pairings and projections. The seven- and eight-row tests in Table~\ref{trees} below check the remaining cases. In particular, on eight rows a terminal case requires exchanging a color with a neighboring column.
+
+For the second case the positions outside $T$ can share a trace with $x$. If two real profiles cover seven of the eight rows, the remaining row must lie in $T$, or a third trace finishes the cover. This restricts the possible positions of a tail of size one or two. For the empty tail the tests either give a projection or leave an eight-cycle. For the third case, number the cycle in the order $0,1,3,5,7,6,4,2$. If $K$ is empty, the rank-three argument applies. Otherwise the cycle certificate uses a row in $K$ and reflects the labeling to make the required exchange. These checks hold for every admissible exterior family.
+\end{proof}
+
+\subsection{The finite reduction}\label{finite}
+
+The following lemma specifies the input and output of the finite part of the proof. Row masks use the convention of \eqref{masks}. In particular the first bit is the coefficient of $2^0$.
+
+\begin{lem}[Reduction to one matrix]\label{matrix}
+To prove the first assertion of Theorem~\ref{tests}, it suffices to establish coefficient four for saturated frames on nine rows with an isolate $x$, at least two members of $K$, and a supplier for each pair in $T$, in which the other eight real rows can be ordered with masks
+\begin{equation}\label{eight}
+                    (31,99,101,105,145,46,78,144).
+\end{equation}
+The bits refer only to the eight ordered rows. Equivalently, join 0 to $1,2,3,4$, take all six edges between $\{1,2,3\}$ and $\{5,6\}$, and add $47$. There are no other edges. See Figure~\ref{graphs}(b).
+\end{lem}
+\begin{proof}[Computer-assisted proof]
+First restrict to saturated frames as above. The finite proofs use two kinds of data. A binary tree describes the remaining symmetric real matrices. A certificate at a terminal matrix proves a projection inequality or gives an incidence condition that any remaining exterior family must satisfy. The latter conditions are implications quantified over the family $\LL$. An exterior family is never inferred from the real matrix alone.
+
+Table~\ref{trees} gives the sizes of the binary trees used along this route. A leaf represents a terminal inference, which may settle many matrices at once. The counts are for separate tests and are not counts of inequivalent graphs.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Binary certificates for the nine-row reduction.}
+\label{trees}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Test & Leaves \\
+\midrule
+No real isolates & 1,808 \\
+Tail of rank at least three, seven rows & 617 \\
+Tail of rank at least three, eight rows & 7,844 \\
+Empty tail & 1,275 \\
+One tail row & 6,812 \\
+Two tail rows & 8,127 \\
+Remaining ranks one and two & 10,995 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{No isolates.} Order the four centers first, their private rows next, and the last row separately. The center-to-private-row submatrix is the identity. The tree starts with these entries and the diagonal fixed. It eliminates three-trace covers, oversized real traces, and equivalent labelings, and tests the remaining layouts for a cover by four supported classes. In the principal test three classes are cliques. A real selection in a clique covers the class horizontally. If a target sees no real selection from that class next door, feasibility again forces horizontal coverage of the class. Charging all such classes is legitimate, since adjoining one supplier per incomplete class completes a cover. The fourth class uses the remaining slots and exchanges with neighbors. The exchange is needed only at a column that selects a central row but lacks a slot for its color. A noncentral display not occupied there can be traded for the central color if a neighbor keeps the display. First use neighbors that need no exchange. In the remaining deficient set take a maximal independent set. Its members keep their initial displays, and every other deficient column has a stationary neighbor. The certificate checks that the required trades exist and that a target still needing the central color has a donor that keeps or recovers it. Three cliques alone would not justify the trade.
+
+\emph{Two isolates.} The other seven rows can be covered by two traces. Indeed, the pair of isolates is absent, so \eqref{sat} applies. Split the seven rows into two supported classes so that no real row covers the entire opposite class. To obtain such a split, minimize the number of nonadjacent pairs within classes. A row covering the opposite class can move there and supply it. It must leave behind a nonneighbor, since a single trace cannot cover all seven rows. The move would improve the minimum.
+
+The exchange uses two donors that can give up the same isolate color. When a receiver misses a whole class horizontally, every row of the class needs a real donor. If the available isolate colors of these donors are pairwise disjoint, the unresolved case has two rows and two donors with opposite isolate colors. Each donor uses an exterior trace for its isolate. Each row of the other class misses at least one of the two donated rows by the choice of split. By symmetry it must be covered by the corresponding exterior trace in the exchange configuration. These two traces and a supplier of the first class would cover the nine rows. The verified exchange also handles partial horizontal coverage and coordinates the choices at different receivers.
+
+\emph{One isolate.} Apply Auxiliary Lemmas~\ref{region}--\ref{tail}. In the remaining frames every nonempty supported set outside $x$ has a real edge leaving it. The size and rank tests leave the following possibilities.
+
+\[
+ \begin{array}{c|l}
+ \rk(T)& |K|\\ \hline
+ 2&2,\ 3,\ 4,\ 5\\
+ 1&4,\ 5 .
+ \end{array}
+\]
+For these cases use one tree on eight rows. Each node has lower and upper Boolean matrices $L_-,L_+$ bounding the unknown incidence matrix entrywise. The root has the identity and the all-ones matrix. Splitting an entry $ij$ sets both symmetric entries to zero in the upper matrix on one branch and to one in the lower matrix on the other. Choose a labeling maximizing a fixed binary score. A permutation whose score on $L_-$ exceeds the score of $L_+$ rules out the entire node.
+
+Other terminal checks use only implications valid throughout the node. For example, two rows of $L_-$ covering all eight active rows would give a three-trace cover with $\{x\}$. A row with six forced entries violates the trace bound. If $L_+$ forbids an edge but both enlarged profiles are forced to be available, saturation excludes the node. A closed neighborhood with no real edge leaving it is handled by Auxiliary Lemma~\ref{region}. Other terminal tests recognize a verified coloring, the cycle, or an exact catalog matrix. Induction on the two children of every split proves that these tests cover the root. In particular an exact match is accepted only when the bounds fix the matrix.
+
+\emph{The catalog.} At an exact leaf the eight row masks are compared with an indexed list of 177 matrices. The comparison fixes the real graph only. The obligation at an index is to prove the product bound for every saturated frame realizing that matrix under the remaining hypotheses. The checked partition consists of 48 exclusions, 128 indices with a proved bound, and index 80. In the exclusions, a typical test forces a row $i$ into $T$ when two profiles cover the other seven active rows. A supplier of $\{x,i\}$ would complete a three-trace cover. The positive certificates combine class colorings, protected rows, and splits of complements as in Lemma~\ref{dual}. The three index sets are disjoint and exhaust the list. Index 80 has precisely the rows in \eqref{eight}. This gives the stated reduction.
+\end{proof}
+
+\section{The last eight-row matrix}\label{last}
+
+Number the rows in \eqref{eight} from 0 to 7 and retain $x$ for the isolate. Write $[Z]$ if a trace contains $Z$. Panel (b) of Figure~\ref{graphs} displays the three common neighbors of 5 and 6. The last case illustrates how saturation can determine a useful supplier without determining all exterior traces.
+
+\subsection{Forcing a supplier}
+
+Assume that the bound fails. The profiles of 0 and 1 together miss only $7$ and $x$, so $[\{7,x\}]$ is impossible. The profiles of 6 and 4 together exclude $[\{5,x\}]$ in the same way, and those of 5 and 4 exclude $[\{6,x\}]$.
+
+\Needspace{10\baselineskip}Three coloring tests exclude additional suppliers. The table gives the classes used in each test.
+\[
+\begin{array}{c|c}
+ \text{Supplier assumed}&\text{Classes, with braces suppressed}\\ \hline
+ \{0,1,4,7\}&25,\ 36,\ 0147,\ x\\
+ \{3,x\}&15,\ 26,\ 047,\ 3x\\
+ \{2,x\}&16,\ 35,\ 047,\ 2x
+\end{array}
+\]
+Here $25$ denotes $\{2,5\}$, for example. The first test uses two real pairs and the proposed trace. The last two use the real trace of 4 for $\{0,4,7\}$ and put $x$ in the fourth class. In each case the verified implication is that failure of the four-color bound with these suppliers forces a trace containing $4,7,x$. The profiles of 0 and 1 rule out that trace.
+
+Since $\{0,1,4,7\}$ is absent, two traces cover $\{x,2,3,5,6\}$ by \eqref{sat}. The one through $x$ misses all four other rows by the exclusions just proved and downward closure. Consequently
+\[
+                         [\{2,3,5,6\}].
+\]
+Together with the profile of 4, this excludes $[\{1,x\}]$. Since $|K|\ge2$ and rows $1,2,3,5,6,7$ are excluded, both 0 and 4 belong to $K$. In particular, $[\{0,x\}]$ holds.
+
+\subsection{Two protected rows}
+
+Use the classes
+\[
+ A=\{0,1\},\qquad B=\{4,7\},\qquad C=\{2,3,5,6\},\qquad D=\{x\}.
+\]
+Each class has a supplier. The first two are cliques. The protected rows of $C$ are 2 and 3. The exclusions above show that a trace through $x$ misses each protected row. Nor can a trace contain $1,4,7$, since suppliers of $C$ and $\{0,x\}$ are available.
+
+Here is the final projection check. For a set of at most two real selections away from $x$, count the classes occupied or fully covered by the selections. If the count exceeds the number of selections, the set consists of one row of $B$ and one of $C$, avoids both protected rows, and misses a row of $C$. The test uses only the eight displayed real profiles.
+
+In a minimum counterexample mark the targets with no exterior placement that have this two-row pattern and no neighboring real selection in $A$. Choose a maximal independent set of marked targets. A chosen column keeps $A,B$. Every other marked column now sees $A$ next door. Start all other columns with the colors of their real selections. At a column with exterior placements erase $C$ if there are at least two such placements, or if the column has no chosen neighbor, no neighboring real selection in $A$, and no protected row of its own selected.
+
+\subsection{Paying for the displays}\label{joint}
+
+Write $\Phi_v$ for the colors retained by column $v$. Let $W_v$ be empty at nontargets and put $W_v=\CC\setm\bigcup_{u\sim v}\Phi_u$ at targets. A column can finish on its own whenever $|\Phi_v\cup W_v|\le w(a_v)$. The next observation explains precisely what the local checks must establish when this fails.
+
+\begin{auxlem}[Grouping columns]\label{groups}
+Join each designated column to its unique neighbor with exterior service. Suppose both endpoints have exterior placements, every designated column costs at least two and retains nothing, and every column outside these links can finish on its own. If a link forms a group of total cost three, suppose both endpoints retain nothing and their requests together have size at most three. Then all displays can be paid for, provided every column can pay for its retained colors.
+\end{auxlem}
+\begin{proof}
+If two designated columns point to each other, keep just one direction, using a fixed order. Any other arrow ends at a column with no outgoing arrow, since a designated endpoint has just one neighbor with exterior service. Thus each group has a center adjacent to every other member. For a total cost of at least four, display all colors at the center. For cost three, display the union of the two request sets there. Every member now sees its requests. Within linked groups, only centers can have retained colors, and they still display those colors. No request in another group is affected. Finally sum over the disjoint groups and single columns.
+\end{proof}
+
+In the present matrix designate each column of weight two with exterior placements and no retained color that has a neighbor with exterior service. Uniqueness follows from \eqref{cut}. The local checks for Auxiliary Lemma~\ref{groups} separate three situations.
+
+\emph{Real placements only.} A chosen target retains $A,B$. It cannot request $D$ because $x$ must be supplied vertically. To request $C$, a missed row of $C$ would have to come from a neighbor dropping that color. A neighbor with two exterior placements is excluded by \eqref{cut}, and a chosen neighbor is excluded by independence. A neighbor with one exterior placement sees the chosen target, so it keeps $C$ if it selects that color. For an unchosen target the local count uses the two-row test above. In particular, a selected row of $A$ misses two rows of $C$. If both must come from donors with at least two exterior placements, \eqref{cut} permits only one such donor and leaves it at most one real placement. When only $B$ is selected, the protected rows 2 and 3 play the same role.
+
+\emph{Exterior service without a link.} The useful witnesses are rows 1 and 7. A trace through $x$ misses both. A real row reaching 7 belongs to $B$ and misses 1. Neither protected row reaches either witness. If no protected row is selected and no chosen target is adjacent, retaining $C$ at a mixed column requires an incoming $A$, so a charge for $A$ there requires an actual selection of that color. The remaining local check uses the exclusion of a single trace containing $1,4,7$. Together these tests give $|\Phi_v\cup W_v|\le w(a_v)$.
+
+\emph{A group of cost three.} Write $v$ for its designated member and $u$ for its neighbor. The latter has just one exterior placement. If $v$ sees a chosen column, it can request only $C,D$. If the two columns together requested all four colors, $u$ would have to request both $A$ and $B$. Each would then be horizontally complete at $u$, impossible with one trace. Otherwise the requested classes at $v$ are covered horizontally there. If $u$ sees a chosen column, it cannot request both $C,D$, since that would require its trace to contain $x,2,3$. If neither sees a chosen column, any requested row not covered at $u$ must be supplied by the unique designated neighbor $v$. Four requested colors between them would then give a cover by three profiles. Thus at most three colors are requested.
+
+The local checks include the possible positions of the chosen columns. Auxiliary Lemma~\ref{groups} gives coefficient four for \eqref{eight}, completing the computer-assisted proof of Theorem~\ref{tests}(1).
+
+\section{Eleven rows and arbitrary exterior profiles}\label{eleven}
+
+For the second assertion of Theorem~\ref{tests}, assume that no four profiles cover all eleven rows. Use the following five color classes throughout.
+\[
+ A=\{0,1,2\},\quad B=\{3,4\},\quad C=\{5,6\},\quad
+ D=\{7,9\},\quad E=\{8,10\}.
+\]
+The real profiles of 7 and 8 coincide. Their vertical contributions differ. Selecting 7 transmits row 7 in color $D$, while selecting 8 transmits row 8 in color $E$. The following proof uses this distinction twice.
+
+\subsection{A finite test independent of the library}
+
+Write $r$ for the selected real rows and $z$ for the union of the $e$ selected exterior profiles. At a target in Lemma~\ref{normal}, neither 9 nor 10 can be selected, since each covers only itself. The information needed for the next calculation consists of $e$, nine membership bits for $r$, and eleven for $z$. For fixed $e$ the number of bits is independent of the number of providers.
+
+Let $\rk_0$ use only the profiles in \eqref{masks}. Every state satisfies
+\begin{equation}\label{aggregate}
+ |r|+e\le4,\qquad \rk_0(X\setm z)\ge5-e,\qquad
+                    e=0\ \Longrightarrow\ z=\varnothing .
+\end{equation}
+Indeed, any smaller cover of the complement would complete a cover by at most four profiles. The test need not decide whether a particular library realizes $z$.
+
+\begin{lem}[Exceptional selections]\label{shape}
+Each exceptional state has excess one, $w\ge3$, and $e\ge1$. Either $7\in r$, $D\in M$, and $E\in F$, or $8\in r$, $E\in M$, and $D\in F$. At $w=3$ and $e=1$ the following list is exhaustive.
+\[
+\begin{array}{c|c|c|c}
+ r & \text{Additional free color} & \text{Usual omission}
+     & \text{Omission if }A\in N\\ \hline
+ \{7,0\}&B&D&A\\
+ \{8,1\}&C&E&A\\
+ \{8,0\}&B&E&E\\
+ \{8,5\}&A&E&E
+\end{array}
+\]
+The last two columns specify the choice of $s$ in Theorem~\ref{projection}.
+\end{lem}
+\begin{proof}
+For each $0\le e\le4$, run through subsets $r$ of $\{0,\ldots,8\}$ and subsets $z$ of $X$. Discard words failing \eqref{aggregate}. Form
+\[
+ P=z\cup\bigcup_{i\in r}P_i,\qquad O=\chi(r),\qquad
+ M=\chi(X\setm P),\qquad F=\CC\setm(O\cup M).
+\]
+Discard $|O|+|F|\le |r|+e$. On the remaining words the tests for excess at least two or failure of one of the listed conditions all return false.
+
+For precision, the verification evaluates the predicates in parallel, one bit per word. To exclude a nonempty exterior selection it uses a list of base covers of length less than $5-e$, testing whether any covers $X\setm z$. Completeness of this list is unnecessary. Each listed cover is checked to use only base profiles, so any additional words retained by this procedure merely strengthen the check. The passage from an actual state to its word is verified separately for all libraries.
+\end{proof}
+
+For every exceptional state, including those with $w=4$, the default is to omit $D$ when 7 is selected and $E$ when 8 is selected. Each is occupied and belongs to $M$, hence to $N$. The rule switches to $A$ only when $A\in N$ and the state occurs in one of the first two lines of the table for $w=3$, $e=1$. This is legal because the selected row 0 or 1 has color $A$.
+
+Consider compatible exceptional states whose occupied colors avoid the other's free set. The inequalities $w(a)+e(b),w(b)+e(a)<5$ put both states in the table. They have the same free color among $D,E$. Also, $A$ is occupied at both ends or free at both. If occupied at both, each real selection lies in $\{0,1,7,8\}$ and each horizontal cover contains all four rows. This violates compatibility. Thus both have $A$ free, proving the second condition of Theorem~\ref{projection}.
+
+\subsection{Why only small receivers matter}
+
+At a receiver $b$ extend $O_b\cup t$ to a palette $Q$ of size $w(b)$. Suppose $a\in\PP_c$ for $c\notin Q$. The set $F_a$ avoids $Q\cup\{c\}$, and Lemma~\ref{shape} gives
+\[
+ |F_a|=w(a)+1-|O_a|\ge e(a)+1 .
+\]
+Consequently $|Q|+e(a)<4$. Also $w(a)+e(b)<5$. Since $e(a)\ge1$ and $w(a)\ge3$, a nonempty pool requires
+\[
+                           w(b)\le2,\qquad e(b)\le1.
+\]
+Only $A,D,E$ can be omitted. When $e(b)=0$, use the witness rows $2,9,10$ for these colors, respectively. Without the color in $Q$, the corresponding row cannot be covered horizontally. A donor dropping $A$ selects 0 or 1 and never 2. No donor selects 9 or 10. This proves \eqref{union} in this case.
+
+\subsection{One exterior placement}
+
+It remains to choose $Q$ when $e(b)=1$ and $w(b)\le2$. There is at most one selected real row, and $|t|\le1$. Write $P=P(b)$ and introduce two conditions
+\[
+ d:\ B\in Q\ \text{or}\ E\in Q\ \text{or}\ D\in t,\qquad
+ f:\ C\in Q\ \text{or}\ D\in Q\ \text{or}\ E\in t .
+\]
+By \eqref{pool}, $d$ excludes the switch from $D$ to $A$ in the first line of the table. Similarly $f$ excludes the switch from $E$ to $A$ in the second line.
+
+Choose $Q$ of the prescribed size subject to the following requirements.
+\begin{enumerate}
+\item If $A\notin Q$, at least one of the following conditions holds.
+\[
+ 2\notin P,\quad d\land f,\quad d\land(0\notin P),\quad f\land(1\notin P).
+\]
+\item If $D,E\notin Q$ and $|Q|=2$, require $A\in Q$ only when $A\in O_b\cup t$.
+\item If $D,E\notin Q$ and $P$ meets $\{9,10\}$, require $|Q|=2$. If also $10\in P$, require both
+\[
+              B\in Q\ \text{or}\ A\in t,\qquad
+              A\in Q\ \text{or}\ C\in t .
+\]
+\end{enumerate}
+
+Here is the finite existence check. When $e(b)=1$ and $w(b)\le2$, the single exterior profile $z$ satisfies $\rk_0(X\setm z)\ge4$ by \eqref{aggregate}. Every profile passing this rank test is contained in one of the following masks.
+\[
+\begin{gathered}
+15,\ 46,\ 206,\ 234,\ 237,\ 286,\ 311,\ 315,\ 316,\ 469,\\
+470,\ 549,\ 553,\ 556,\ 680,\ 853,\ 1044,\ 1068,\ 1320 .
+\end{gathered}
+\]
+For each upper mask, use either no real row or one of 0 through 8. Take $t$ empty or a singleton disjoint from the occupied colors whose class is horizontally covered. Try each of the five colors as a single insertion into $O_b\cup t$, allowing a repeated color. This finite test verifies the list and supplies a valid choice in each case. Shrinking the upper mask to the actual mask preserves the requirements. Every $t$ eligible for the smaller mask was eligible for the larger one.
+
+To check \eqref{union} for $A$, the first requirement gives either row 2 as a witness, no possible switch, or a row missed by the only possible type of switching donor. For example, if $d$ holds and row 0 is missing, only a selection of $\{8,1\}$ can drop $A$, and it cannot supply 0.
+
+Suppose now a donor drops $D$ or $E$ outside $Q$. Both colors must be outside $Q$, because the other one is free at the donor. If the corresponding witness 9 or 10 is missing horizontally, it proves \eqref{union}. Otherwise $|Q|=2$, forcing $e(a)=1$ and $w(a)=3$. In the first two lines of the table, $Q$ avoids $D,E$ and the additional free color $B$ or $C$. With two slots it must therefore be $\{A,C\}$ or $\{A,B\}$, respectively. The donor occupies $A$, so $A\notin t$. By the second requirement $A\in O_b$, triggering the switch. Neither line can drop $D$ or $E$.
+
+The last two lines can drop only $E$. With $10\in P$, the third line is excluded because $B$ is free and $A$ occupied at the donor. The fourth is excluded because $A$ is free and $C$ occupied. These are exactly the two clauses of the third requirement. This proves the receiver test. Theorem~\ref{projection} now proves Theorem~\ref{tests}(2).
+
+\section{What a fixed choice of test sets can certify}\label{reception}
+
+Return to the base in \eqref{masks}. Number its providers from 0 through 16, with 0 through 10 real. A selection $S$ \emph{receives} a nonempty set $Z\subseteq X$ if it selects a real row in $Z$ or covers $Z$ horizontally. In the terminology of Brešar and Rall \cite{fair}, restrict the blocks of a fair reception to the target rows. The resulting integral problem asks for as many disjoint nonempty blocks as possible subject to each $S$ receiving at most $|S|$ blocks.
+
+For the fractional version, adapt the approach of Han \cite{han} to the target rows. Assign nonnegative rational weights to the nonempty subsets of $X$. The program on these targets is
+\begin{equation}\label{lp}
+ \max\sum_Z q_Z,\qquad
+ \sum_{Z\text{ received by }S}q_Z\le |S|\quad
+             \text{for every selection }S .
+\end{equation}
+Weights may be encoded as repeated sets with a common positive denominator. Test sets in \eqref{lp} contain only target rows. Selections may use every provider.
+
+\begin{thm}[Reception on the eleven rows]\label{gap}
+On the base in \eqref{masks}, the integral optimum is four, the optimum of \eqref{lp} is $39/8$, and the sharp product coefficient is five. The upper bound $39/8$ persists under arbitrary additions of exterior profiles.
+\end{thm}
+\begin{proof}
+The four disjoint blocks
+\[
+            \{0\},\qquad \{4,5\},\qquad \{7,8,10\},\qquad \{9\}
+\]
+have masks $1,48,1408,512$ and form a fair reception. It suffices to check selections of size at most three. For the fractional lower bound assign $1/8$ to each occurrence in the following list, adding the weights of equal entries.
+\[
+\begin{gathered}
+ 7,7,7,9,9,24,34,44,50,69,80,96,96,104,129,136,192,224,278,278,\\
+ 290,388,400,448,512,512,512,512,536,640,768,\\
+ 1024,1024,1024,1024,1024,1024,1304,1536 .
+\end{gathered}
+\]
+For $|S|\le4$, count the entries meeting the selected real rows or contained in the union of the selected profiles. In every case the count is at most $8|S|$. Larger selections satisfy the inequality since there are only 39 entries.
+
+For the upper bound take the following thirteen selections of provider indices, with $\{10\}$ repeated.
+\[
+\begin{gathered}
+ \{7\},\ \{10\},\ \{10\},\ \{1,9\},\ \{5,11,16\},\ \{9,15,16\},\\
+ \{0,5,7,13\},\ \{0,5,11,12\},\ \{0,7,13,14\},\ \{0,12,14,16\},\\
+ \{1,4,7,14\},\ \{1,4,12,14\},\ \{1,4,12,15\}.
+\end{gathered}
+\]
+Each nonempty test set is received at least eight times. The first finite check ranges over selections and the second over nonempty test sets. Thus every $q_Z$ occurs at least eight times on the left when the thirteen constraints are added. The right sides sum to $3\cdot1+2+2\cdot3+7\cdot4=39$, giving
+\[
+                         8\sum_Z q_Z\le39 .
+\]
+The 39 weights of $1/8$ attain this upper bound. The same constraints are still present after adjoining providers. The integral upper bound also follows, since five unit weights would violate this inequality.
+
+Finally, the base has rank five. The upper bound was given after Theorem~\ref{tests}. For the lower bound, start with all rows uncovered, choose an uncovered row, and branch over the base profiles containing it. No branch covers all rows in four selections. The recursion is checked by induction on the remaining number of selections. The neighborhood-dependent choice in Section~\ref{eleven} therefore gives five by Theorem~\ref{tests}(2). A single column rules out a larger coefficient.
+\end{proof}
+
+\subsection{Splitting the cost between horizontal and vertical service}
+
+Could a different library of auxiliary profiles recover the missing eighth? Han's independent-column model \cite{han} motivates the question. Here the horizontal cover and the tags sent vertically are fixed separately for each provider before the other placements are known. The lemma concerns this particular split. It does not give an upper bound for the general projection framework of Wu and Peng \cite{wp}.
+
+Fix a positive integer $d$ and give each real row a tag among $r$ tags. In an auxiliary library of covering number at least $r$, choose a representative profile for each tag containing its whole class. For each provider $v$, fix a set $B_v$ of auxiliary profiles covering $P_v$ and a set $T_v$ of tags that includes the tag of $v$ if $v$ is real. Suppose
+\[
+                 |B_v|+|T_v|\le d\qquad\text{for all }v .
+\]
+
+\begin{lem}[Fixed allocations]\label{fixed}
+Giving each tag class weight $1/d$ is feasible in the reception program on the target rows. On the eleven-row base every such allocation satisfies $8r\le39d$.
+\end{lem}
+\begin{proof}
+For a selection $S$ put $B_S=\bigcup_{v\in S} B_v$ and $T_S=\bigcup_{v\in S} T_v$. Let $L_S$ be the tags of classes entirely covered by $B_S$. Adjoining the representatives of all remaining tags covers $X$, so
+\[
+                    r\le |B_S|+r-|L_S|.
+\]
+In particular no tag class is empty, by taking $S=\varnothing$. Every received class has its tag in $L_S\cup T_S$. The number of received classes is at most $|B_S|+|T_S|\le d|S|$. Apply Theorem~\ref{gap}.
+\end{proof}
+
+The restriction to fixed sets $B_v,T_v$ matters. In Lemma~\ref{shape}, the very same real selection $\{7,0\}$ can call for different omissions depending on the occupied colors next door. The comparison $4<39/8<5$ concerns the specified test sets and allocations. It leaves open what other projection rules can achieve.
+
+\section{The cost of an incomplete projection}
+
+A projection may merge several placements while leaving some cells unserved. To determine how much of the saving is needed for repair, it is useful to keep track of the missing columns separately in each row.
+
+\begin{cor}[Row repair]\label{repair}
+For either system in Theorem~\ref{tests} satisfying its rank hypothesis, put $p=4$ or $p=5$, respectively. Let $S$ be any finite set of placements and let $E_x\subseteq R$ consist of the columns where $S$ fails to serve row $x$. Then
+\[
+                 p\gamma_H(R)\le |S|+\sum_{x\in X}\gamma_H(E_x).
+\]
+The coefficient one on the sum is sharp in both cases.
+\end{cor}
+\begin{proof}
+For each $x$ add a real placement of row $x$ in each column of a minimum set dominating $E_x$. This repairs every hole in that row. The size of the union is at most the displayed right side. Apply Theorem~\ref{tests}.
+
+For sharpness let $H$ be edgeless and $|R|=m>0$. On the unextended eleven-row base use real providers 1 and 7 and exterior providers 13 and 14 in every target column. Their profiles are $39,384,1040,576$, respectively. There is no vertical service. Only row 3 is missed. The cost is $4m$ and the correction is $m$.
+
+For nine rows use the following real and exterior masks, respectively.
+\[
+               (97,98,228,24,24,39,71,132,256),\qquad
+               (23,57,156,202).
+\]
+The real incidence is symmetric. Only the singleton profile of row 8 contains 8, so every cover must use it. Each other profile has size at most four. Two could cover rows 0 through 7 only if they were complementary four-element sets, but no two masks in the lists sum to $2^8-1=255$. Thus the rank is at least four, and real rows $2,3,5,8$ attain this bound. Selecting just $2,3,5$ in each column misses precisely row 8. The cost is $3m$ and the correction is again $m$.
+\end{proof}
+
+\section*{Formal verification}
+
+The development uses Lean 4.26.0 and Mathlib v4.26.0. The root \cert{PaperII} imports the proofs and finite checks. Table~\ref{map} uses names relative to \cert{Relative}. Finite certificates are checked in Lean. The tactic \cert{decide +kernel} reduces closed tests in the kernel. Separate proofs justify the terminal implications and induction over the trees. The companion in \cert{05\_formalization/companion\_en.pdf} links each result to its tests and soundness proofs. The repository audit covers 2,258 theorem declarations in 280 modules and reports only \cert{propext}, \cert{Classical.choice}, and \cert{Quot.sound}.
+
+\begin{table}[H]
+\centering
+\caption{Correspondence between the sections and the Lean development.}\label{map}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.73\linewidth}@{}}
+\toprule
+Section & Lean declarations \\
+\midrule
+1. Nine target rows & \cert{Saturation.nineWitness, PaperII.extendWitness, PaperII.fullProduct} \\
+\addlinespace[1pt]
+2. One-column tests & \cert{PaperII.drawing, PaperII.decoded, System.nineCriterion, System.supportBound, System.representatives, PaperII.sixExterior, PaperII.indexedFive, FreeFive.arbitraryProduct} \\
+\addlinespace[2pt]
+3. Projection & \cert{Stock.minimal, Stock.cut, Stock.privateReal, Stock.replace, Stock.useful, omissions, Plan.project, Table.applyTable, System.universal} \\
+\addlinespace[2pt]
+4. Reduction & \cert{Saturation.memberIff, Physical.packing, Saturation.layoutSize, Saturation.coreDual, Saturation.middleGate, Saturation.finiteGate, PaperII.partition, PaperII.reduction} \\
+\addlinespace[2pt]
+5. Final matrix & \cert{PaperII.printedRows, Packets.Middle.split80, Packets.Shelter.bound, PaperII.nine} \\
+\addlinespace[2pt]
+6. Exterior profiles & \cert{FreeFive.check, FreeFive.sound, FreeFive.pair, FreeFive.receivers, FreeFive.receiver, FreeFive.pass} \\
+\addlinespace[2pt]
+7. Reception & \cert{AnchorTree.unrestricted, Reception.attainable, Reception.optimal, Reception.inherited, Reception.liftReception, Reception.liftLimit, PaperII.five} \\
+\addlinespace[2pt]
+8. Repair & \cert{System.repaired, repairFour, FreeFive.arbitraryRepair, sharpFour, PaperII.sharpBase, PaperII.four} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Needspace{13\baselineskip}\section*{Acknowledgments}
+The author is deeply grateful to his wife María Paz and his children Lucas, Juan Cristóbal, Francisca, Raimundo, and Benjamín for their love, patience, and support.
+
+\section*{Use of artificial intelligence and computational tools}
+ChatGPT/Codex (OpenAI) assisted with developing and checking the arguments, formalizing the results in Lean, and preparing the manuscript. The author also used Claude (Anthropic) and Gemini (Google) to audit the mathematical results and review the manuscript. Certo Math 0.40.0, a tool for checking optimization certificates, provided an additional check of the fractional reception program restricted to the supports of the two displayed certificates. Lean verifies the inequalities for all selections and all nonempty test sets. The author remains responsible for the arguments, citations, code, and presentation. No AI system is listed as an author.
+
+\Needspace{8\baselineskip}\begin{thebibliography}{99}\small\setlength{\itemsep}{.3em}
+\bibitem{first} J. P. Traverso Gianini. Two domination demands in Cartesian products and the role of signed cycles. Preprint 1.0 (2026). \href{https://github.com/jtraverso/two-domination-demands}{github.com/jtraverso/two-domination-demands}.
+\bibitem{vizing} V. G. Vizing. Some unsolved problems in graph theory. \emph{Uspekhi Mat. Nauk} \textbf{23} (1968), no. 6, 117--134.
+\bibitem{survey} B. Brešar, P. Dorbec, W. Goddard, B. L. Hartnell, M. A. Henning, S. Klavžar, and D. F. Rall. Vizing's conjecture: a survey and recent results. \emph{J. Graph Theory} \textbf{69} (2012), 46--76. \href{https://doi.org/10.1002/jgt.20565}{doi:10.1002/jgt.20565}.
+\bibitem{three} B. Brešar. On Vizing's conjecture. \emph{Discuss. Math. Graph Theory} \textbf{21} (2001), 5--11.
+\bibitem{sun} L. Sun. A result on Vizing's conjecture. \emph{Discrete Math.} \textbf{275} (2004), 363--366.
+\bibitem{packing} B. L. Hartnell and D. F. Rall. Vizing's conjecture and the one-half argument. \emph{Discuss. Math. Graph Theory} \textbf{15} (1995), 205--216.
+\bibitem{fair} B. Brešar and D. F. Rall. Fair reception and Vizing's conjecture. \emph{J. Graph Theory} \textbf{61} (2009), 45--54. \href{https://doi.org/10.1002/jgt.20366}{doi:10.1002/jgt.20366}.
+\bibitem{framework} B. Brešar, B. L. Hartnell, M. A. Henning, K. Kuenzel, and D. F. Rall. A new framework to approach Vizing's conjecture. \emph{Discuss. Math. Graph Theory} \textbf{41} (2021), 749--762. \href{https://doi.org/10.7151/dmgt.2293}{doi:10.7151/dmgt.2293}.
+\bibitem{yu} K. Yu. A strict $149/200$ bound for domination in Cartesian products of graphs. Preprint, \href{https://aixiv.online/abs/2612.06076}{aiXiv:2612.06076} (2026).
+\bibitem{wp} P. Wu and Q. Peng. Constant-one projections and barriers for Vizing's domination conjecture. Preprint, \href{https://aixiv.online/abs/2612.03119}{aiXiv:2612.03119} (2026). \href{https://zenodo.org/records/24991422}{Zenodo 24991422}.
+\bibitem{han} M. Han. Three results on Vizing's conjecture: certificates for domination number four, fractional clique partitions, and a packing bound. Preprint, \href{https://aixiv.online/abs/2611.03001}{aiXiv:2611.03001} (2026). \href{https://zenodo.org/records/24539624}{Zenodo 24539624}.
+\bibitem{doublet} F. Doublet. Vizing's domination conjecture when both domination numbers are four. Preprint, \href{https://aixiv.online/abs/2612.06628}{aiXiv:2612.06628} (2026).
+\bibitem{newproof} B. Brešar. Vizing's conjecture for graphs with domination number 3 – a new proof. \emph{Electron. J. Combin.} \textbf{22} (2015), no. 3, P3.38. \href{https://doi.org/10.37236/5182}{doi:10.37236/5182}.
+\end{thebibliography}
+\end{document}

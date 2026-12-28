@@ -1,0 +1,4 @@
+Relative.Four.works : (sys example4).Bound 4
+Relative.Four.fourLimit {Y : Type} (g : Y → X → Prop) {k : ℕ} (b : (sys g).Bound k) : k ≤ 4
+Relative.sharpFour {H Y : Type} (g : Y → X → Prop) (R : Finset H) :
+  ∃ Q, Q.card = 3 * R.card ∧ (sys g).repairCost ⊥ R Q = R.card

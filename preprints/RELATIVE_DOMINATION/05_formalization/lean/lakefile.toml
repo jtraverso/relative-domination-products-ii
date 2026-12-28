@@ -1,0 +1,52 @@
+name = "relative"
+version = "1.0.0"
+moreLeanArgs = ["-s96000"]
+defaultTargets = ["Relative", "RankFour", "StaticRules", "Nine", "EightTargets", "RankThreeTail", "Layouts", "NoIsolates", "TwoCenters", "Guarded", "Critical", "FullCore", "SevenCritical", "TwoGaps", "SixCritical", "Middle", "OneIsolate", "Optimized", "Separation", "Amplification", "Arbitrary", "PaperII"]
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.26.0"
+[[lean_lib]]
+name = "Relative"
+[[lean_lib]]
+name = "RankFour"
+[[lean_lib]]
+name = "StaticRules"
+[[lean_lib]]
+name = "Nine"
+[[lean_lib]]
+name = "EightTargets"
+[[lean_lib]]
+name = "RankThreeTail"
+[[lean_lib]]
+name = "Layouts"
+[[lean_lib]]
+name = "NoIsolates"
+[[lean_lib]]
+name = "TwoCenters"
+[[lean_lib]]
+name = "OneIsolate"
+[[lean_lib]]
+name = "Guarded"
+[[lean_lib]]
+name = "Critical"
+[[lean_lib]]
+name = "FullCore"
+[[lean_lib]]
+name = "SevenCritical"
+[[lean_lib]]
+name = "TwoGaps"
+[[lean_lib]]
+name = "SixCritical"
+[[lean_lib]]
+name = "Middle"
+[[lean_lib]]
+name = "Optimized"
+[[lean_lib]]
+name = "Separation"
+[[lean_lib]]
+name = "Amplification"
+[[lean_lib]]
+name = "Arbitrary"
+[[lean_lib]]
+name = "PaperII"

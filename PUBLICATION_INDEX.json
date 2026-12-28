@@ -1,0 +1,32 @@
+{
+  "id": "RELATIVE_DOMINATION",
+  "series": "Domination in Cartesian Products",
+  "paper": "II",
+  "version": "1.0",
+  "proof_version": "1.0.0",
+  "status": "preprint",
+  "title": "Relative domination in Cartesian products at ranks four and five",
+  "author": "Juan Pablo Traverso Gianini",
+  "languages": [
+    "en"
+  ],
+  "companion_languages": [
+    "en",
+    "es"
+  ],
+  "formats": [
+    "md",
+    "tex",
+    "pdf"
+  ],
+  "canonical_language": "en",
+  "canonical_format": "tex",
+  "preprint": "preprints/RELATIVE_DOMINATION",
+  "formalization": "preprints/RELATIVE_DOMINATION/05_formalization/relative-domination-lean-v1.0.zip",
+  "audit": "publication/AUDIT.md",
+  "distribution": "archives/relative-domination-products-ii-v1.0.zip",
+  "tag": "v1.0",
+  "doi": "10.5281/zenodo.25701212",
+  "edition_date": "2026-12-27",
+  "repository": "https://github.com/jtraverso/relative-domination-products-ii"
+}

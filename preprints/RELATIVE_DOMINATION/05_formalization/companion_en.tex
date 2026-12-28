@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[american]{babel}
+\usepackage{microtype,parskip}
+\usepackage{graphicx,float,caption}
+\usepackage{booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{xurl}
+\usepackage{hyperref,bookmark}
+\usepackage{etoolbox,needspace}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{3em}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{4\baselineskip}}{}{}
+\captionsetup{font=small,labelfont=bf}
+\urlstyle{same}
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small \RunningTitle}
+\fancyhead[R]{\small \EditionLabel}
+\fancyfoot[C]{\thepage}
+\definecolor{linkink}{RGB}{31,76,102}
+\hypersetup{colorlinks=true,urlcolor=linkink,linkcolor=linkink,citecolor=linkink,pdfauthor={Juan Pablo Traverso Gianini},pdflang=en-US,pdftitle={Formal companion to “Relative domination in Cartesian products at ranks four and five”}}
+
+\definecolor{ink}{HTML}{19334B}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\RunningTitle}{Lean companion}
+\newcommand{\EditionLabel}{Preprint 1.0}
+\newtheoremstyle{series}{.6em}{.5em}{\normalfont}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{series}
+\newtheorem{auxlem}{Auxiliary Lemma}
+\renewcommand{\theauxlem}{\Alph{auxlem}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\G}{\Gamma}
+\newcommand{\sq}{\mathbin{\square}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\setm}{\setminus}
+\newcommand{\cert}[1]{{\ttfamily #1}}
+\begin{document}\begin{center}{\Large Formal companion to “Relative domination in Cartesian products at ranks four and five”}\par\medskip Domination in Cartesian Products · Paper II · Preprint 1.0\par Juan Pablo Traverso Gianini · December 27, 2026\end{center}
+\section*{Where to begin}
+
+Start with \nolinkurl{lean/PaperII.lean}. The detailed crosswalk in \nolinkurl{02_validation/MANUSCRIPT-COVERAGE.md} gives the source files and declarations for each claim. Names below omit the namespace \nolinkurl{Relative}. For the exact statements see \nolinkurl{02_validation/lean/signatures.txt}.
+
+\subsection*{Two one-column tests}
+
+\textbf{Theorem 1.} The nine rows in \nolinkurl{Saturation.nineWitness} form a subset of the target. The minimum defining relative domination ranges over the ambient vertices. The variants \nolinkurl{PaperII.extendWitness} and \nolinkurl{PaperII.fullProduct} record the size requirement for enlarging a smaller witness and the ordinary domination consequence, respectively.
+
+\textbf{Theorem 2(1).} Read \nolinkurl{System.nineCriterion} for symmetric real profiles.
+
+\textbf{Theorem 2(2).} For eleven rows, \nolinkurl{PaperII.indexedFive} states both the lower test and existence of a cover of cost five. The provider type can be infinite. A real label in the one-column test counts once, even though in the product it can also serve adjacent columns.
+
+The distinction between labels and masks matters here. The older auxiliary result \nolinkurl{FreeFive.indexed} asks for exterior representatives of every base mask. \nolinkurl{PaperII.sixExterior} proves that coefficient five is equivalent to a lower bound of five on every one-column cover. The first eleven masks can use real rows. Only six exterior representatives are needed. A short list covering the remaining rows would give a one-column cover by taking its image in the disjoint union of the label types. Repetitions can only reduce the cost.
+
+\subsection*{How the projection is paid for}
+
+\textbf{Lemma 3 and Theorem 4.} In \nolinkurl{Stock.cut}, take the whole closed neighborhood, including the column itself. In \nolinkurl{Table.Pass}, the size inequality becomes equality by exceptionality. Taking the required colors as the neighboring set gives the nonempty intersection condition. In the local test a single missing row must escape every possible donor of the color. The donor can change with the receiving column.
+
+\textbf{Lemmas 5–7.} Specialize \nolinkurl{Physical.packing} to three rows. The complement identity \nolinkurl{Saturation.coreDual} controls the single isolate. For the reduction use \nolinkurl{PaperII.reduction} together with \nolinkurl{Packets.Middle.split80}. The first is conditional. The second proves the outstanding case under precisely its incidence hypotheses.
+
+\newpage
+\section*{What the finite proofs check}
+
+\textbf{Auxiliary Lemmas A–D.} A closed supported region is a nonempty trace containing every real profile centered there. A protected class has an internal row or is a clique. For one isolate the tail condition, short tails, and the cycle are alternative sufficient conditions. The last exchange groups columns by a common recipient. Only the sum of the costs within a group must pay for its displays. In a group of cost three both retained sets must be empty.
+
+The seven trees branch on real incidence data. Their terminal implications still quantify over the admissible exterior traces. The 177 catalog indices split into 48 exclusions, 128 proved cases, and the last matrix. The number of leaves does not count graph isomorphism classes.
+
+\textbf{Lemma 8.} The twenty bits record nine real choices and eleven exterior union bits. The finite exclusion test can keep extra words. Each genuine state survives it. For the nineteen masks, \nolinkurl{FreeFive.dominated} gives coverage and \nolinkurl{FreeFive.receivers} checks the palette. The real slot ranges over eleven indices with a guard restricting selected rows to the first nine.
+
+\subsection*{Reading the separation and the repair term}
+
+\textbf{Theorem 9.} A test set may occur several times. Each occurrence has weight one eighth. The primal proof checks selections of providers. The dual proof checks nonempty row subsets. The singleton at provider 10 occurs twice in the dual list. Its multiplicity contributes to both coverage and cost. Adding providers preserves the upper bound, while equality is asserted on the base.
+
+\textbf{Lemma 10.} In \nolinkurl{Reception.liftReception} each provider has a fixed horizontal set and a fixed tag set. The denominator is a positive integer. The argument does not bound a rule that changes the omission after inspecting neighbors.
+
+\textbf{Corollary 11.} In \nolinkurl{System.repaired} the failed columns depend on the row. Repair takes a union of placements, so overlaps only help. On an edgeless right graph the two sharp examples have one missed row per target. The eleven-row stock in \nolinkurl{PaperII.sharpBase} uses real providers 1 and 7.
+
+\subsection*{Reproduction}
+
+Run \nolinkurl{lake env python3 -B audit.py --all} in the configured Lean directory. The frozen project is in \nolinkurl{relative-domination-lean-v1.0.zip}. The incremental audit covers 2,258 theorem declarations in 280 modules. Checking axioms and reading the mathematical correspondence are separate tasks. The optional optimization certificate covers only the displayed supports.
+\end{document}

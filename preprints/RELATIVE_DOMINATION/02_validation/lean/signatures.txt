@@ -1,0 +1,490 @@
+Relative.AnchorTree.fourAny :
+  Relative.Static.Anchors Relative.AnchorTree.real Relative.AnchorTree.hit (fun x => True)
+    (Relative.AnchorTree.member Relative.AnchorTree.fourSets)
+Relative.AnchorTree.unrestricted :
+  (∃ K, Relative.Static.Anchors Relative.AnchorTree.real Relative.AnchorTree.hit (fun x => True) K) ∧
+    ∀ (D : Type) [inst : Fintype D] (K : D → Relative.AnchorTree.X → Prop),
+      Relative.Static.Anchors Relative.AnchorTree.real Relative.AnchorTree.hit (fun x => True) K → Fintype.card D ≤ 4
+Relative.Compact.fiveLimit (ys : List ℕ) {k : ℕ} (b : (Relative.Input.system ys).Bound k) : k ≤ 5
+Relative.Eight.checked :
+  Relative.ShapeTree.verify Relative.Eight.extra Relative.Eight.order Relative.ShapeTree.Initial Relative.ShapeTree.Any
+      Relative.Eight.allCases =
+    true
+Relative.Eight.discharge {X : Type} [Fintype X] {F : Relative.Saturation.Frame X} {x : X}
+  (h : Relative.Saturation.Saturated F) (sp : Relative.Saturation.Sparse F) (a : Relative.Saturation.isolated F = {x})
+  (z : Relative.Saturation.K F x = ∅) (r : Relative.Saturation.Rank F.2 3 fun y => y ∈ Relative.Saturation.T F x)
+  (size : (Relative.Saturation.T F x).card = 8) (n : ¬Relative.Eight.Listed F x) (tree : Relative.ShapeTree.Tree 8)
+  (ok :
+    Relative.ShapeTree.verify Relative.Eight.extra Relative.Eight.order Relative.ShapeTree.Initial
+        Relative.ShapeTree.Any tree =
+      true) :
+  (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Eight.finish {X : Type} [Fintype X] {F : Relative.Saturation.Frame X} {x : X}
+  (h : Relative.Saturation.Saturated F) (r : Relative.Saturation.Rank F.2 3 fun y => y ∈ Relative.Saturation.T F x)
+  (l : Relative.Eight.Last F x) : (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Four.fourLimit {Y : Type} (g : Y → Relative.Four.X → Prop) {k : ℕ} (b : (Relative.Four.sys g).Bound k) : k ≤ 4
+Relative.Four.works : (Relative.Four.sys Relative.Four.example4).Bound 4
+Relative.FreeFive.arbitraryProduct {V H : Type} (ys : List ℕ) (r : Relative.Chip.RankFive ys) (G : SimpleGraph V)
+  (J : SimpleGraph H) (U : Finset V) (R : Finset H) (label : V → Relative.FreeFive.X ⊕ ℕ)
+  (rows :
+    ∀ (x : Relative.FreeFive.X),
+      ∃ u ∈ U,
+        label u = Sum.inl x ∧
+          ∀ (v : V),
+            Relative.closed G v u → Sum.elim (Relative.Input.system ys).f (Relative.Input.system ys).g (label v) x) :
+  5 * Relative.gamma (Relative.closed J) R ≤ Relative.gamma (Relative.closed (G □ J)) (U ×ˢ R)
+Relative.FreeFive.arbitraryRepair {H : Type} (ys : List ℕ) (r : Relative.Chip.RankFive ys) (J : SimpleGraph H)
+  (R : Finset H) (Q : Finset ((Relative.FreeFive.X ⊕ ℕ) × H)) :
+  5 * Relative.gamma (Relative.closed J) R ≤ Q.card + (Relative.Input.system ys).repairCost J R Q
+Relative.FreeFive.check (e : Fin 5) : Relative.FreeFive.violation ↑e = 0
+Relative.FreeFive.choice {Y : Type} {g : Y → Relative.FreeFive.X → Prop} {a : Relative.FreeFive.Node Y}
+  (k : Relative.FreeFive.Kind g a) (n : Finset Relative.FreeFive.C) (ad : (Relative.FreeFive.table g).admissible a n) :
+  Relative.FreeFive.pick a n ∈ Relative.FreeFive.O a ∧ Relative.FreeFive.pick a n ∈ n
+Relative.FreeFive.dominated : Relative.FreeFive.blocked 1 ||| Relative.FreeFive.belowMax = Relative.Bits.full 20
+Relative.FreeFive.filled {Y : Type} {g : Y → Relative.FreeFive.X → Prop} {b : Relative.FreeFive.Node Y}
+  (s : Relative.FreeFive.Safe g) (v : (Relative.FreeFive.table g).valid b) (t : Finset Relative.FreeFive.C)
+  (sub : t ⊆ (Relative.FreeFive.table g).free b) (wt : (Relative.FreeFive.O b).card + t.card ≤ Relative.weightOf b) :
+  Relative.FreeFive.good g b t (Relative.FreeFive.fill g b t)
+Relative.FreeFive.indexed {Y : Type} (g : Y → Relative.FreeFive.X → Prop) (inc : Relative.FreeFive.IncludesBase g) :
+  (Relative.FreeFive.sys g).Bound 5 ↔ Relative.FreeFive.Safe g
+Relative.FreeFive.oneUpper {Y : Type} {g : Y → Relative.FreeFive.X → Prop} {b : Relative.FreeFive.Node Y}
+  (s : Relative.FreeFive.Safe g) (v : (Relative.FreeFive.table g).valid b) (one : b.2.card = 1) :
+  ∃ z ∈ Relative.FreeFive.maxima,
+    ∀ (x : Relative.FreeFive.X), (Relative.FreeFive.table g).hor b x → Relative.FreeFive.upper z b.1 x
+Relative.FreeFive.pair {Y : Type} {g : Y → Relative.FreeFive.X → Prop} {a b : Relative.FreeFive.Node Y}
+  (ka : Relative.FreeFive.Kind g a) (kb : Relative.FreeFive.Kind g b) (adj : (Relative.FreeFive.table g).compat a b)
+  (ab : ∀ c ∈ Relative.FreeFive.O a, c ∉ (Relative.FreeFive.table g).free b)
+  (ba : ∀ c ∈ Relative.FreeFive.O b, c ∉ (Relative.FreeFive.table g).free a) :
+  1 < ((Relative.FreeFive.table g).free a ∩ (Relative.FreeFive.table g).free b).card
+Relative.FreeFive.pass {Y : Type} {g : Y → Relative.FreeFive.X → Prop} (s : Relative.FreeFive.Safe g) :
+  (Relative.FreeFive.table g).Pass
+Relative.FreeFive.receiver {Y : Type} {g : Y → Relative.FreeFive.X → Prop} {b : Relative.FreeFive.Node Y}
+  (s : Relative.FreeFive.Safe g) (v : (Relative.FreeFive.table g).valid b) (t : Finset Relative.FreeFive.C)
+  (sub : t ⊆ (Relative.FreeFive.table g).free b) (wt : (Relative.FreeFive.O b).card + t.card ≤ Relative.weightOf b) :
+  Relative.FreeFive.O b ⊆ Relative.FreeFive.fill g b t ∧
+    t ⊆ Relative.FreeFive.fill g b t ∧
+      (Relative.FreeFive.fill g b t).card ≤ Relative.weightOf b ∧
+        ∀ c ∉ Relative.FreeFive.fill g b t,
+          (¬∃ a, (Relative.FreeFive.table g).pool b t c a) ∨
+            ∃ x,
+              Relative.FreeFive.col x = c ∧
+                ¬(Relative.FreeFive.table g).hor b x ∧
+                  ∀ (a : Relative.State Relative.FreeFive.X Y), (Relative.FreeFive.table g).pool b t c a → x ∉ a.1
+Relative.FreeFive.receivers (s : ℕ) :
+  s ∈ Relative.FreeFive.maxima →
+    ∀ A ∈ Relative.FreeFive.slots 11, ∀ t ∈ Relative.FreeFive.slots 5, Relative.FreeFive.handles s A t
+Relative.FreeFive.shortOK (l : List ℕ) : l ∈ Relative.FreeFive.short → ∀ x ∈ l, x ∈ Relative.Input.baseList
+Relative.FreeFive.sound {Y : Type} (g : Y → Relative.FreeFive.X → Prop) {a : Relative.FreeFive.Node Y}
+  (safe : Relative.FreeFive.Safe g) (v : (Relative.FreeFive.table g).valid a) :
+  (Relative.FreeFive.O a).card + ((Relative.FreeFive.table g).free a).card ≤ Relative.weightOf a + 1 ∧
+    ((Relative.FreeFive.table g).exceptional a → Relative.FreeFive.Kind g a)
+Relative.FreeFive.tightCases {Y : Type} {g : Y → Relative.FreeFive.X → Prop} {a : Relative.FreeFive.Node Y}
+  (k : Relative.FreeFive.Kind g a) (w : Relative.weightOf a = 3) (e : a.2.card = 1) :
+  a.1 = {7, 0} ∧ 1 ∈ (Relative.FreeFive.table g).free a ∨
+    a.1 = {8, 1} ∧ 2 ∈ (Relative.FreeFive.table g).free a ∨
+      a.1 = {8, 0} ∧ 1 ∈ (Relative.FreeFive.table g).free a ∨ a.1 = {8, 5} ∧ 0 ∈ (Relative.FreeFive.table g).free a
+Relative.FreeFive.unrestricted (ys : List ℕ) : (Relative.Input.system ys).Bound 5 ↔ Relative.Chip.RankFive ys
+Relative.NineCheck.checked :
+  Relative.NineCheck.valid Relative.NineCheck.floorM Relative.NineCheck.ceilM Relative.NineCheck.search = true
+Relative.NineCheck.sound {F : Relative.Saturation.Frame Relative.NineCheck.V} {D : Finset Relative.NineCheck.V}
+  {f : Relative.NineCheck.V → Relative.NineCheck.V} {z : Relative.NineCheck.V}
+  {e : Relative.NineCheck.V ≃ Relative.NineCheck.V} (h : Relative.Saturation.Saturated F)
+  (sp : Relative.Saturation.Sparse F) (m : Relative.Saturation.Layout F D f) (n : D.card = 4)
+  (one : Relative.Saturation.freeRows F D f = {z}) (fit : Relative.NineCheck.Fits D f z e)
+  (best : Relative.NineCheck.MaxScore F D f z e) (tri : ∀ i ∈ D, z ∈ F.1 i → z ∉ F.1 (f i))
+  (solved :
+    ∀ (i : Relative.NineCheck.Index) (u : Relative.NineCheck.V ≃ Relative.NineCheck.V),
+      Relative.NineCheck.Realizes F u (Relative.NineCheck.graph i) → (Relative.Saturation.sys F ⋯).Bound 4)
+  (b : Relative.NineCheck.Branch) {L H : Relative.NineCheck.M} (box : Relative.NineCheck.Box F e L H)
+  (ok : Relative.NineCheck.valid L H b = true) : (Relative.Saturation.sys F ⋯).Bound 4
+Relative.OneBlock.recolor {H C : Type} [Fintype H] [Fintype C] [DecidableEq C] (J : SimpleGraph H) (R : Finset H)
+  (b : C) (P O : H → Finset C) (cost : H → ℕ) (le : ∀ (v : H), (P v).card ≤ cost v)
+  (keep : ∀ (v : H) (k : C), k ≠ b → k ∈ O v → k ∈ P v) (ordinary : ∀ v ∈ R, ∀ k ∉ P v, ∃ u, J.Adj v u ∧ k ∈ O u)
+  (pair : ∀ (u : H), b ∈ O u → b ∉ P u → ∀ (v : H), b ∈ O v → b ∉ P v → J.Adj u v → ∃ k ∈ P u, k ∉ O u ∧ k ∈ P v)
+  (watch : ∀ v ∈ R, b ∉ P v → b ∉ O v → ∃ u, J.Adj v u ∧ b ∈ O u ∧ (b ∈ P u ∨ ∃ k ∈ P u, k ∉ O u ∧ k ∈ P v)) :
+  Fintype.card C * Relative.gamma (Relative.closed J) R ≤ ∑ v, cost v
+Relative.Packets.Duo.passed :
+  Relative.Packets.Duo.check Relative.ShapeTree.Initial Relative.ShapeTree.Any Relative.Packets.Duo.fullTree = true
+Relative.Packets.Duo.sound {X : Type} [Fintype X] {x : X} {F : Relative.Saturation.Frame X} {t u : X}
+  (h : Relative.Packets.Duo.PairTail F x t u) (e : Relative.Packets.I ≃ ↥(Relative.Packets.outside x))
+  {L H : Relative.ShapeTree.M 8} (okTable : ∀ (k : Relative.Packets.Duo.Idx), Relative.Packets.Duo.Cert k)
+  (best :
+    ∀ (f : Relative.Packets.I ≃ ↥(Relative.Packets.outside x)),
+      Relative.ShapeTree.Score (Relative.ShapeTree.entries F f) Relative.Eight.order ≤
+        Relative.ShapeTree.Score (Relative.ShapeTree.entries F e) Relative.Eight.order)
+  (tree : Relative.Packets.Duo.Node) (b : Relative.ShapeTree.Box F e L H)
+  (ok : Relative.Packets.Duo.check L H tree = true) :
+  Relative.Packets.Duo.Remains F x ∨ (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Packets.Middle.Position.forceTrace {X : Type} [Fintype X] {F : Relative.Saturation.Frame X} {x : X}
+  {k : Relative.Packets.Middle.Idx} (p : Relative.Packets.Middle.Position F x k)
+  (n : ¬(Relative.Saturation.sys F ⋯).Bound 4) (c : Relative.Packets.Middle.J → Relative.Packets.C)
+  (a b d e m : List Relative.Packets.Middle.J) (q : Relative.Packets.Middle.wide k c)
+  (parts :
+    ∀ (i : Relative.Packets.Middle.J), (c i = 0 → i ∈ a) ∧ (c i = 1 → i ∈ b) ∧ (c i = 2 → i ∈ d) ∧ (c i = 3 → i ∈ e))
+  (markers : ∀ i ∈ m, c i = 2 ∧ Relative.Packets.Middle.interior k c i ∨ c i = 3) (ha : p.has a) (hb : p.has b)
+  (hd : p.has d) (he : p.has e) : p.has m
+Relative.Packets.Middle.Position.lastCost {X : Type} [Fintype X] {F : Relative.Saturation.Frame X} {x : X}
+  (p : Relative.Packets.Middle.Position F x 80) (S : Finset X) (sm : S.card ≤ 2) (miss : x ∉ S) :
+  (Finset.image (p.color Relative.Packets.Middle.Position.finalColor) S ∪
+          Relative.Packets.colors (p.color Relative.Packets.Middle.Position.finalColor) (Finset.image F.1 S)).card ≤
+      S.card ∨
+    Relative.Packets.unusual F (p.color Relative.Packets.Middle.Position.finalColor) (p.v (some 2)) (p.v (some 3)) S
+Relative.Packets.Middle.Position.opposite {X : Type} [Fintype X] {F : Relative.Saturation.Frame X} {x : X}
+  {k : Relative.Packets.Middle.Idx} (p : Relative.Packets.Middle.Position F x k) (a : Relative.Packets.Middle.J)
+  (q : List Relative.Packets.Middle.J) (ban : ∀ i ∈ q, ¬p.has [i, a])
+  (split : Relative.Packets.Middle.distribute p.has [a] [] q) : p.has q
+Relative.Packets.Middle.cover (i : Relative.Packets.Middle.Idx) :
+  i ∈ Relative.Packets.Middle.removed ∨ i ∈ Relative.Packets.Middle.paid ∨ i ∈ Relative.Packets.Middle.remaining
+Relative.Packets.Middle.listed {X : Type} [Fintype X] {F : Relative.Saturation.Frame X} {x : X}
+  (h : Relative.Packets.Middle.Active F x) : Relative.Packets.Middle.Listed F x
+Relative.Packets.Middle.narrow {X : Type} [Fintype X] {F : Relative.Saturation.Frame X} {x : X}
+  {k : Relative.Packets.Middle.Idx} (p : Relative.Packets.Middle.Position F x k) :
+  k ∈ Relative.Packets.Middle.remaining ∨ (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Packets.Middle.passed :
+  Relative.Packets.Middle.check Relative.ShapeTree.Initial Relative.ShapeTree.Any Relative.Packets.Middle.fullTree =
+    true
+Relative.Packets.Middle.sound {X : Type} [Fintype X] {x : X} {F : Relative.Saturation.Frame X}
+  (h : Relative.Packets.Middle.Active F x) (e : Relative.Packets.I ≃ ↥(Relative.Packets.outside x))
+  {L H : Relative.ShapeTree.M 8}
+  (best :
+    ∀ (f : Relative.Packets.I ≃ ↥(Relative.Packets.outside x)),
+      Relative.ShapeTree.Score (Relative.ShapeTree.entries F f) Relative.Eight.order ≤
+        Relative.ShapeTree.Score (Relative.ShapeTree.entries F e) Relative.Eight.order)
+  (tree : Relative.Packets.Middle.Node) (b : Relative.ShapeTree.Box F e L H)
+  (ok : Relative.Packets.Middle.check L H tree = true) : Relative.Packets.Middle.Listed F x
+Relative.Packets.Middle.split80 {X : Type} [Fintype X] {F : Relative.Saturation.Frame X} {x : X}
+  (p : Relative.Packets.Middle.Position F x 80) : (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Packets.Middle.survives {X : Type} [Fintype X] {F : Relative.Saturation.Frame X} {x : X}
+  {k : Relative.Packets.Middle.Idx} (p : Relative.Packets.Middle.Position F x k) : k ∉ Relative.Packets.Middle.removed
+Relative.Packets.Rule.linked {H : Type} [Fintype H] (p : Relative.Packets.Rule H) {u v : H} (b : p.bad v)
+  (j : p.J.Adj v u) (e : p.ext u) : p.root v = p.root u
+Relative.Packets.Rule.plan {H : Type} [Fintype H] (p : Relative.Packets.Rule H) (v : H) :
+  ∃ L,
+    ∑ u ∈ p.fiber v, (L u).card ≤ ∑ u ∈ p.fiber v, p.cost u ∧
+      ∀ u ∈ p.fiber v,
+        p.keep u ⊆ L u ∧
+          ∀ k ∈ Relative.Packets.wants p.J p.R p.keep u, ∃ z ∈ p.fiber v, k ∈ L z ∧ Relative.closed p.J z u
+Relative.Packets.Rule.project {H : Type} [Fintype H] (p : Relative.Packets.Rule H) :
+  4 * Relative.gamma (Relative.closed p.J) p.R ≤ ∑ u, p.cost u
+Relative.Packets.Shelter.Choice.nearPaid {X : Type} {F : Relative.Saturation.Frame X} {x : X}
+  {p : Relative.Packets.Shelter F x} {D : Relative.Stock X (Finset X)} (P : p.Choice D) {v : D.H}
+  (m : D.Minimal (Relative.Saturation.sys F ⋯) 4) (g : Relative.Packets.ext D v) (a : P.near v) :
+  (P.hold v ∪ P.need v).card ≤ Relative.Absorb.w D v
+Relative.Packets.Shelter.Choice.noBoth {X : Type} {F : Relative.Saturation.Frame X} {x : X}
+  {p : Relative.Packets.Shelter F x} {D : Relative.Stock X (Finset X)} (P : p.Choice D) {v : D.H}
+  (m : D.Minimal (Relative.Saturation.sys F ⋯) 4) (one : (D.B v).card = 1) (n : 2 ∈ P.need v) (z : 3 ∈ P.need v)
+  (only : ∀ i ∈ D.A v, p.c i = 1) : False
+Relative.Packets.Shelter.Choice.oneExt {X : Type} {F : Relative.Saturation.Frame X} {x : X}
+  {p : Relative.Packets.Shelter F x} {D : Relative.Stock X (Finset X)} {v : D.H}
+  (m : D.Minimal (Relative.Saturation.sys F ⋯) 4) (b : (D.B v).card = 1) (i : X) (sel : i ∈ D.A v) (c : p.c i = 2)
+  (R : Finset Relative.Packets.C)
+  (serve : ∀ k ∈ R, Relative.Packets.low k → ∀ (y : X), p.c y = k → Relative.Packets.Wheel.horizontal F D v y)
+  (hi : 3 ∈ R → Relative.Packets.Wheel.horizontal F D v x)
+  (alt : i = p.a ∨ i = p.b ∨ (0 ∈ R → 0 ∈ Finset.image p.c (D.A v))) : R.card ≤ Relative.Absorb.w D v
+Relative.Packets.Shelter.Choice.paid {X : Type} {F : Relative.Saturation.Frame X} {x : X}
+  {p : Relative.Packets.Shelter F x} {D : Relative.Stock X (Finset X)} (P : p.Choice D) {v : D.H}
+  (m : D.Minimal (Relative.Saturation.sys F ⋯) 4) (q : P.quiet v) : (P.hold v ∪ P.need v).card ≤ Relative.Absorb.w D v
+Relative.Packets.Shelter.Choice.purePaid {X : Type} {F : Relative.Saturation.Frame X} {x : X}
+  {p : Relative.Packets.Shelter F x} {D : Relative.Stock X (Finset X)} (P : p.Choice D) {v : D.H}
+  (m : D.Minimal (Relative.Saturation.sys F ⋯) 4) (z : ¬Relative.Packets.ext D v) :
+  (P.hold v ∪ P.need v).card ≤ Relative.Absorb.w D v
+Relative.Packets.Shelter.Choice.small {X : Type} {F : Relative.Saturation.Frame X} {x : X}
+  {p : Relative.Packets.Shelter F x} {D : Relative.Stock X (Finset X)} (P : p.Choice D)
+  (m : D.Minimal (Relative.Saturation.sys F ⋯) 4) {v u : D.H} (b : P.leaf v) (e : D.J.Adj v u)
+  (a : Relative.Packets.ext D u) (l : Relative.Absorb.w D u = 1) (only : ∀ (t : D.H), D.J.Adj u t → P.leaf t → t = v) :
+  P.hold u = ∅ ∧ (P.need v ∪ P.need u).card ≤ 3
+Relative.Packets.Shelter.Choice.unique {X : Type} {F : Relative.Saturation.Frame X} {x : X}
+  {p : Relative.Packets.Shelter F x} {D : Relative.Stock X (Finset X)} (P : p.Choice D) {v u : D.H}
+  (m : D.Minimal (Relative.Saturation.sys F ⋯) 4) (b : P.leaf v) (e : D.J.Adj v u) (a : Relative.Packets.ext D u)
+  (t : D.H) (f : D.J.Adj v t) (g : Relative.Packets.ext D t) : u = t
+Relative.Packets.Shelter.bound {X : Type} {F : Relative.Saturation.Frame X} {x : X} (p : Relative.Packets.Shelter F x) :
+  (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Packets.Shelter.choose {X : Type} {F : Relative.Saturation.Frame X} {x : X} (p : Relative.Packets.Shelter F x)
+  (D : Relative.Stock X (Finset X)) : Nonempty (p.Choice D)
+Relative.Packets.Short.passed :
+  Relative.Packets.Short.check Relative.ShapeTree.Initial Relative.ShapeTree.Any Relative.Packets.Short.fullTree = true
+Relative.Packets.Short.sound {X : Type} [Fintype X] {x : X} {F : Relative.Saturation.Frame X} {t : X}
+  (h : Relative.Packets.Short.SingleTail F x t) (e : Relative.Packets.I ≃ ↥(Relative.Packets.outside x))
+  {L H : Relative.ShapeTree.M 8} (okTable : Relative.Packets.Short.Tables)
+  (best :
+    ∀ (f : Relative.Packets.I ≃ ↥(Relative.Packets.outside x)),
+      Relative.ShapeTree.Score (Relative.ShapeTree.entries F f) Relative.Eight.order ≤
+        Relative.ShapeTree.Score (Relative.ShapeTree.entries F e) Relative.Eight.order)
+  (tree : Relative.Packets.Short.Node) (b : Relative.ShapeTree.Box F e L H)
+  (ok : Relative.Packets.Short.check L H tree = true) : Relative.Packets.Ring F x
+Relative.Packets.guarded {X : Type} {F : Relative.Saturation.Frame X} {c : X → Relative.Packets.C}
+  (h : Relative.Saturation.Valid F) (p : Relative.Packets.Pattern F c) : (Relative.Saturation.sys F h).Bound 4
+Relative.Packets.mixed {X : Type} {F : Relative.Saturation.Frame X} {c : X → Relative.Packets.C}
+  {D : Relative.Stock X (Finset X)} (h : Relative.Saturation.Valid F) (p : Relative.Packets.Pattern F c)
+  (m : D.Minimal (Relative.Saturation.sys F h) 4) {v : D.H} (b : Relative.Packets.bad F c D v) :
+  Relative.Packets.ext D v ∧ (D.A v).Nonempty
+Relative.Packets.paid {X : Type} {F : Relative.Saturation.Frame X} {c : X → Relative.Packets.C}
+  (h : Relative.Saturation.Valid F) (p : Relative.Packets.Pattern F c) (D : Relative.Stock X (Finset X)) (v : D.H) :
+  Relative.Packets.keep F c D v ⊆ Relative.Packets.base F c D v ∧
+    (Relative.Packets.base F c D v).card ≤ Relative.Absorb.w D v
+Relative.Packets.passed :
+  Relative.Packets.verify Relative.ShapeTree.Initial Relative.ShapeTree.Any Relative.Packets.fullTree = true
+Relative.Packets.sound {X : Type} [Fintype X] {x : X} {F : Relative.Saturation.Frame X}
+  (h : Relative.Packets.AllCritical F x) (e : Relative.Packets.I ≃ ↥(Relative.Packets.outside x))
+  {L H : Relative.ShapeTree.M 8}
+  (best :
+    ∀ (f : Relative.Packets.I ≃ ↥(Relative.Packets.outside x)),
+      Relative.ShapeTree.Score (Relative.ShapeTree.entries F f) Relative.Eight.order ≤
+        Relative.ShapeTree.Score (Relative.ShapeTree.entries F e) Relative.Eight.order)
+  (tree : Relative.Packets.Branch) (b : Relative.ShapeTree.Box F e L H) (ok : Relative.Packets.verify L H tree = true) :
+  Relative.Packets.Ring F x
+Relative.PaperII.baseRank : Relative.Chip.RankFive []
+Relative.PaperII.decoded :
+  (∀ (i : Fin 6) (j : Fin 11),
+      (Relative.base (Fin.ofNat 17 (11 + ↑i))).testBit ↑j =
+        [[7, 9], [8, 10], [4, 10], [6, 9], [0, 6, 7], [2, 3, 4, 5, 8]][↑i]!.contains ↑j) ∧
+    ∀ (i : Fin 4) (j : Fin 11), [1, 48, 1408, 512][↑i]!.testBit ↑j = [[0], [4, 5], [7, 8, 10], [9]][↑i]!.contains ↑j
+Relative.PaperII.drawing :
+  (∀ (i j : Fin 11),
+      (Relative.base (Fin.ofNat 17 ↑i)).testBit ↑j =
+        Relative.PaperII.joins [(0, 1), (1, 2), (2, 0), (0, 3), (3, 4), (1, 5), (5, 6), (7, 8)] ↑i ↑j) ∧
+    ∀ (i j : Fin 8),
+      (Relative.Packets.Middle.row 80 i).testBit ↑j =
+        Relative.PaperII.joins [(0, 1), (0, 2), (0, 3), (0, 4), (1, 5), (1, 6), (2, 5), (2, 6), (3, 5), (3, 6), (4, 7)]
+          ↑i ↑j
+Relative.PaperII.duoLeaves : Relative.PaperII.duoSize Relative.Packets.Duo.fullTree = 8127
+Relative.PaperII.eightLeaves : Relative.PaperII.tailSize Relative.Eight.allCases = 7844
+Relative.PaperII.extendWitness {V H : Type} (G : SimpleGraph V) (J : SimpleGraph H) (U : Finset V) (R : Finset H)
+  (A : Finset V) (sub : A ⊆ U) (small : A.card ≤ 9) (large : 9 ≤ U.card)
+  (rank : 4 ≤ Relative.gamma (Relative.closed G) A) :
+  4 * Relative.gamma (Relative.closed J) R ≤ Relative.gamma (Relative.closed (G □ J)) (U ×ˢ R)
+Relative.PaperII.five : (Relative.Input.system []).Bound 5 ∧ ∀ (k : ℕ), (Relative.Input.system []).Bound k → k ≤ 5
+Relative.PaperII.four :
+  (Relative.Four.sys Relative.Four.example4).Bound 4 ∧
+    ∀ (k : ℕ), (Relative.Four.sys Relative.Four.example4).Bound k → k ≤ 4
+Relative.PaperII.fullProduct {V H : Type} [Fintype V] [Fintype H] (G : SimpleGraph V) (J : SimpleGraph H) (A : Finset V)
+  (size : A.card = 9) (rank : 4 ≤ Relative.gamma (Relative.closed G) A)
+  (g : Relative.gamma (Relative.closed G) Finset.univ = 4) :
+  Relative.gamma (Relative.closed G) Finset.univ * Relative.gamma (Relative.closed J) Finset.univ ≤
+    Relative.gamma (Relative.closed (G □ J)) Finset.univ
+Relative.PaperII.guardLeaves : Relative.PaperII.guardSize Relative.Packets.fullTree = 1275
+Relative.PaperII.indexedFive {Y : Type} (g : Y → Fin 11 → Prop)
+  (six : ∀ m ∈ [640, 1280, 1040, 576, 193, 316], ∃ y, ∀ (x : Fin 11), m.testBit ↑x = true → g y x) :
+  (Relative.FreeFive.sys g).Bound 5 ↔
+    Relative.PaperII.OneColumn g ∧
+      ∃ A E,
+        A.card + E.card = 5 ∧ ∀ (x : Relative.FreeFive.X), (∃ i ∈ A, (Relative.FreeFive.sys g).f i x) ∨ ∃ j ∈ E, g j x
+Relative.PaperII.middleLeaves : Relative.PaperII.middleSize Relative.Packets.Middle.fullTree = 10995
+Relative.PaperII.nine : Relative.Saturation.Claim 9
+Relative.PaperII.partition :
+  Relative.Packets.Middle.removed.length = 48 ∧
+    Relative.Packets.Middle.paid.length = 128 ∧
+      Relative.Packets.Middle.remaining = [80] ∧
+        (Relative.Packets.Middle.removed ++ Relative.Packets.Middle.paid ++ Relative.Packets.Middle.remaining).Nodup ∧
+          ∀ (i : Relative.Packets.Middle.Idx),
+            i ∈ Relative.Packets.Middle.removed ∨
+              i ∈ Relative.Packets.Middle.paid ∨ i ∈ Relative.Packets.Middle.remaining
+Relative.PaperII.printedRows :
+  List.map (Relative.Packets.Middle.row 80) (List.finRange 8) = [31, 99, 101, 105, 145, 46, 78, 144]
+Relative.PaperII.realLeaves : Relative.PaperII.realSize Relative.NineCheck.search = 1808
+Relative.PaperII.reduction
+  (last :
+    ∀ (F : Relative.Saturation.Frame Relative.Saturation.X9) (x : Relative.Saturation.X9)
+      (p : Relative.Packets.Middle.Position F x 80), (Relative.Saturation.sys F ⋯).Bound 4) :
+  Relative.Saturation.Claim 9
+Relative.PaperII.sharpBase {H : Type} (R : Finset H) :
+  (Relative.PaperII.chosen ×ˢ R).card = 4 * R.card ∧
+    (Relative.Input.system []).repairCost ⊥ R (Relative.PaperII.chosen ×ˢ R) = R.card
+Relative.PaperII.shortLeaves : Relative.PaperII.shortSize Relative.Packets.Short.fullTree = 6812
+Relative.PaperII.sixExterior {Y : Type} (g : Y → Fin 11 → Prop)
+  (six : ∀ m ∈ [640, 1280, 1040, 576, 193, 316], ∃ y, ∀ (x : Fin 11), m.testBit ↑x = true → g y x) :
+  (Relative.FreeFive.sys g).Bound 5 ↔ Relative.PaperII.OneColumn g
+Relative.PaperII.strictGap : 4 * 8 < 39 ∧ 39 < 5 * 8
+Relative.PaperII.tailLeaves : Relative.PaperII.tailSize Relative.SevenTree.certificate = 617
+Relative.Physical.count {X : Type} {F : Relative.Saturation.Frame X} {I : Finset X} (sep : Relative.Physical.Pack F.2 I)
+  {L : Finset (Finset X)} (sub : L ⊆ F.2) : (Relative.Saturation.seen I L).card ≤ L.card
+Relative.Physical.misses {X : Type} {F : Relative.Saturation.Frame X} {I : Finset X}
+  (rank : Relative.Saturation.Rank F.2 (I.card + 1) fun x => True) (incl : ∀ (x : X), F.1 x ∈ F.2)
+  {L : Finset (Finset X)} (sub : L ⊆ F.2) (tight : L.card ≤ (Relative.Saturation.seen I L).card) :
+  ∃ x, (¬∃ a ∈ L, x ∈ a) ∧ ∀ i ∈ I, x ∈ F.1 i → i ∈ Relative.Saturation.seen I L
+Relative.Physical.packing {X : Type} {F : Relative.Saturation.Frame X} {I : Finset X} (r : ∀ (x : X), x ∈ F.1 x)
+  (sym : ∀ (x y : X), y ∈ F.1 x → x ∈ F.1 y) (incl : ∀ (x : X), F.1 x ∈ F.2)
+  (rank : Relative.Saturation.Rank F.2 (I.card + 1) fun x => True) (sep : Relative.Physical.Pack F.2 I) :
+  (Relative.Absorb.model F r).Bound (I.card + 1)
+Relative.Plan.project.{u_1, u_2} {H : Type u_1} {C : Type u_2} [DecidableEq C] (A : Relative.Plan H C) [Fintype H]
+  [Fintype C] [Nonempty C] (guard : ∀ v ∈ A.R, v ∉ A.B → ∀ c ∉ A.Q v, A.protectedAt v c) :
+  Fintype.card C * Relative.gamma (fun u v => u = v ∨ A.E u v) A.R ≤ ∑ v, A.cost v
+Relative.Plan.receiver.{u_1, u_2, u_3} {H : Type u_1} {C : Type u_2} [DecidableEq C] (A : Relative.Plan H C)
+  {X : Type u_3} (Row hor : H → X → Prop) (color : X → C)
+  (supply : ∀ v ∈ A.R, ∀ (x : X), ¬hor v x → ∃ u, A.E v u ∧ Row u x)
+  (present : ∀ (u : H) (x : X), Row u x → color x ∈ A.O u) (v : H) (hv : v ∈ A.R) (nb : v ∉ A.B) (c : C)
+  (nq : c ∉ A.Q v) (pool : H → Prop) (contains : ∀ (u : H), A.E v u → c ∈ A.O u → A.lost u c → pool u)
+  (test : (¬∃ u, pool u) ∨ ∃ x, color x = c ∧ ¬hor v x ∧ ∀ (u : H), pool u → ¬Row u x) : A.protectedAt v c
+Relative.Reception.attainable : Relative.Reception.Fractional (Relative.AnchorTree.member Relative.Reception.tests) 8
+Relative.Reception.costSum : (List.map (fun j => (Relative.Reception.dual j).card) (List.finRange 13)).sum = 39
+Relative.Reception.count (T : Relative.AnchorTree.X → Prop) :
+  8 ≤
+    {j |
+        (∃ x, T x ∧ Relative.AnchorTree.real x ∈ Relative.Reception.dual j) ∨
+          ∀ (x : Relative.AnchorTree.X), T x → ∃ p ∈ Relative.Reception.dual j, Relative.AnchorTree.hit p x}.card
+Relative.Reception.enough : (Relative.Reception.layers 11 Relative.Reception.right)[7]?.getD 0 = Relative.Bits.full 11
+Relative.Reception.feasible : Relative.Reception.failure = 0
+Relative.Reception.inherited {I Q : Type} [Fintype I] (T : I → Relative.AnchorTree.X → Prop) (d : ℕ)
+  (inc : Relative.AnchorTree.P → Q) (g : Q → Relative.AnchorTree.X → Prop)
+  (sub : ∀ (p : Relative.AnchorTree.P) (x : Relative.AnchorTree.X), Relative.AnchorTree.hit p x → g (inc p) x)
+  (pos : ∀ (i : I), ∃ x, T i x)
+  (cap :
+    ∀ (B : Finset Q), (Relative.Static.forced (fun x => inc (Relative.AnchorTree.real x)) g T B).card ≤ B.card * d) :
+  Fintype.card I * 8 ≤ 39 * d
+Relative.Reception.liftLimit {L I : Type} [Fintype I] (serve : L → Relative.AnchorTree.X → Prop) (rep : I → L)
+  (tag : Relative.AnchorTree.X → I)
+  (rank : ∀ (S : Finset L), (∀ (x : Relative.AnchorTree.X), ∃ p ∈ S, serve p x) → Fintype.card I ≤ S.card)
+  (own : ∀ (x : Relative.AnchorTree.X), serve (rep (tag x)) x) (hor : Relative.AnchorTree.P → Finset L)
+  (vert : Relative.AnchorTree.P → Finset I) (d : ℕ)
+  (capacity : ∀ (v : Relative.AnchorTree.P), (hor v).card + (vert v).card ≤ d)
+  (horizontal :
+    ∀ (v : Relative.AnchorTree.P) (x : Relative.AnchorTree.X), Relative.AnchorTree.hit v x → ∃ p ∈ hor v, serve p x)
+  (vertical : ∀ (x : Relative.AnchorTree.X), tag x ∈ vert (Relative.AnchorTree.real x)) : Fintype.card I * 8 ≤ 39 * d
+Relative.Reception.liftReception {U V L I : Type} [Fintype I] (row : U → V) (see : V → U → Prop) (serve : L → U → Prop)
+  (rep : I → L) (tag : U → I) (rank : ∀ (S : Finset L), (∀ (x : U), ∃ p ∈ S, serve p x) → Fintype.card I ≤ S.card)
+  (own : ∀ (x : U), serve (rep (tag x)) x) (hor : V → Finset L) (vert : V → Finset I) (d : ℕ)
+  (capacity : ∀ (v : V), (hor v).card + (vert v).card ≤ d)
+  (horizontal : ∀ (v : V) (x : U), see v x → ∃ p ∈ hor v, serve p x) (vertical : ∀ (x : U), tag x ∈ vert (row x)) :
+  (∀ (i : I), ∃ x, tag x = i) ∧
+    ∀ (A : Finset V), (Relative.Static.forced row see (fun i x => tag x = i) A).card ≤ A.card * d
+Relative.Reception.optimal {I : Type} [Fintype I] (T : I → Relative.AnchorTree.X → Prop) (d : ℕ)
+  (ok : Relative.Reception.Fractional T d) : Fintype.card I * 8 ≤ 39 * d
+Relative.Saturation.allRings {F : Relative.Saturation.Frame Relative.Saturation.X9}
+  (h : Relative.Saturation.Saturated F) {x : Relative.Saturation.X9} (a : Relative.Saturation.isolated F = {x})
+  (g : Relative.Packets.Ring F x) : (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Saturation.coreDual {X : Type} [Fintype X] {F : Relative.Saturation.Frame X} {x : X}
+  (h : Relative.Saturation.Saturated F) {s : Finset X} (d : x ∉ s) :
+  s ∪ Relative.Saturation.K F x ∈ F.2 ↔ Relative.Saturation.T F x \ s ∉ F.2
+Relative.Saturation.cutBlock {Y : Type} {F : Relative.Saturation.Frame Y} [Fintype Y]
+  (h : Relative.Saturation.Saturated F) {x : Y} (l : x ∈ Relative.Saturation.isolated F) {Z : Finset Y} (n : x ∉ Z)
+  (a : Relative.Saturation.ClosedBlock F Z) : (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Saturation.down {X : Type} {F : Relative.Saturation.Frame X} (h : Relative.Saturation.Saturated F)
+  {a b : Finset X} (m : a ∈ F.2) (s : b ⊆ a) : b ∈ F.2
+Relative.Saturation.emptyTail {F : Relative.Saturation.Frame Relative.Saturation.X9}
+  (h : Relative.Saturation.Saturated F) {x : Relative.Saturation.X9} (a : x ∈ Relative.Saturation.isolated F)
+  (t : Relative.Saturation.T F x = ∅) : (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Saturation.fillTail {X : Type} [Fintype X] {F : Relative.Saturation.Frame X} {x : X}
+  (h : Relative.Saturation.Saturated F) {s : Finset X} (d : x ∉ s) (n : s ∉ F.2) :
+  ∃ t ∈ F.2, Relative.Saturation.T F x ⊆ s ∪ t
+Relative.Saturation.finiteGate :
+  Relative.Saturation.Claim 9 ↔ ∀ k ∈ Relative.Packets.Middle.remaining, Relative.Saturation.Obligation k
+Relative.Saturation.layoutSize {X : Type} {F : Relative.Saturation.Frame X} [Fintype X]
+  (h : Relative.Saturation.Valid F) {D : Finset X} {f : X → X} (m : Relative.Saturation.Layout F D f) :
+  4 ≤ D.card + (Relative.Saturation.isolated F).card ∧
+    (Relative.Saturation.freeRows F D f).card + 2 * D.card + (Relative.Saturation.isolated F).card = Fintype.card X
+Relative.Saturation.memberIff {X : Type} {F : Relative.Saturation.Frame X} (h : Relative.Saturation.Saturated F)
+  (a : Finset X) : a ∈ F.2 ↔ Relative.Saturation.Rank F.2 3 fun x => x ∉ a
+Relative.Saturation.middleGate :
+  Relative.Saturation.Claim 9 ↔
+    ∀ (F : Relative.Saturation.Frame Relative.Saturation.X9) (h : Relative.Saturation.Saturated F),
+      Relative.Saturation.Hard F →
+        ∀ (x : Relative.Saturation.X9),
+          Relative.Saturation.Single F x →
+            Relative.Saturation.MiddleCases F x →
+              Relative.Saturation.Escape F x →
+                ¬Relative.Packets.Ring F x →
+                  (∀ (c : Relative.Saturation.X9 → Relative.Packets.C), ¬Relative.Packets.Pattern F c) →
+                    ∀ (D : Finset Relative.Saturation.X9) (f : Relative.Saturation.X9 → Relative.Saturation.X9),
+                      Relative.Saturation.Layout F D f →
+                        Relative.Saturation.Shapes F D f → (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Saturation.nine : Relative.Saturation.Claim 9 ↔ Relative.Saturation.Test (Fin 9)
+Relative.Saturation.nineWitness {V H : Type} (G : SimpleGraph V) (J : SimpleGraph H) (U : Finset V) (R : Finset H)
+  (A : Finset V) (sub : A ⊆ U) (size : A.card = 9) (rank : 4 ≤ Relative.gamma (Relative.closed G) A) :
+  4 * Relative.gamma (Relative.closed J) R ≤ Relative.gamma (Relative.closed (G □ J)) (U ×ˢ R)
+Relative.Saturation.noIsolates {F : Relative.Saturation.Frame Relative.Saturation.X9}
+  (h : Relative.Saturation.Saturated F) (a : Relative.Saturation.isolated F = ∅) : (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Saturation.oneTail {F : Relative.Saturation.Frame Relative.Saturation.X9} (h : Relative.Saturation.Saturated F)
+  {x : Relative.Saturation.X9} (a : x ∈ Relative.Saturation.isolated F) (d : (Relative.Saturation.T F x).card = 1) :
+  (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Saturation.rankThreeTail {F : Relative.Saturation.Frame Relative.Saturation.X9}
+  (h : Relative.Saturation.Saturated F) (n : Relative.Saturation.Sparse F) {x : Relative.Saturation.X9}
+  (a : Relative.Saturation.isolated F = {x})
+  (r : Relative.Saturation.Rank F.2 3 fun z => z ∈ Relative.Saturation.T F x) : (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Saturation.tailSeven {X : Type} [Fintype X] {F : Relative.Saturation.Frame X}
+  (h : Relative.Saturation.Saturated F) (n : Relative.Saturation.Sparse F) {x : X}
+  (a : x ∈ Relative.Saturation.isolated F) (r : Relative.Saturation.Rank F.2 3 fun z => z ∈ Relative.Saturation.T F x)
+  (size : (Relative.Saturation.T F x).card ≤ 7) : (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Saturation.threeIsolated {X : Type} [Fintype X] {F : Relative.Saturation.Frame X}
+  (h : Relative.Saturation.Saturated F) (many : 3 ≤ (Relative.Saturation.isolated F).card) :
+  (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Saturation.twoBlocks {Y : Type} {F : Relative.Saturation.Frame Y} [Fintype Y]
+  (h : Relative.Saturation.Saturated F) {P Q : Finset Y} (p : Relative.Saturation.ClosedBlock F P)
+  (q : Relative.Saturation.ClosedBlock F Q) (e : Disjoint P Q) : (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Saturation.twoIsolates {Y : Type} [Fintype Y] {F : Relative.Saturation.Frame Y}
+  (h : Relative.Saturation.Saturated F) (size : (Relative.Saturation.isolated F).card = 2) :
+  (Relative.Saturation.sys F ⋯).Bound 4
+Relative.Saturation.twoMiss {X : Type} [Fintype X] {F : Relative.Saturation.Frame X} {x : X}
+  (h : Relative.Saturation.Saturated F) {s t : Finset X} (a : s ∈ F.2) (b : t ∈ F.2)
+  (cov : Relative.Saturation.T F x ⊆ s ∪ t) : 2 ≤ (Relative.Saturation.K F x \ (s ∪ t)).card
+Relative.Saturation.twoTail {F : Relative.Saturation.Frame Relative.Saturation.X9} (h : Relative.Saturation.Saturated F)
+  {x : Relative.Saturation.X9} (a : x ∈ Relative.Saturation.isolated F) (d : (Relative.Saturation.T F x).card = 2) :
+  (Relative.Saturation.sys F ⋯).Bound 4
+Relative.SevenTree.complete :
+  Relative.ShapeTree.run Relative.SevenTree.order Relative.ShapeTree.Initial Relative.ShapeTree.Any
+      Relative.SevenTree.certificate =
+    true
+Relative.Stock.cut {X Y : Type} {D : Relative.Stock X Y} {F : Relative.System X Y} {p : ℕ} (m : D.Minimal F p) (z : D.H)
+  (L : Finset D.H) (h : ∀ u ∈ L, Relative.closed D.J z u) : (D.A z).card + Relative.Stock.count L D.B < p
+Relative.Stock.minimal {X Y : Type} (F : Relative.System X Y) (p : ℕ) (h : ∃ D, D.Bad F p) : ∃ D, D.Minimal F p
+Relative.Stock.one {X Y : Type} {D : Relative.Stock X Y} {F : Relative.System X Y} {p : ℕ} (m : D.Minimal F p)
+  (v : D.H) : (D.A v).card + (D.B v).card < p
+Relative.Stock.privateReal {X Y : Type} {D : Relative.Stock X Y} {F : Relative.System X Y} {p : ℕ} (m : D.Minimal F p)
+  (v : D.H) (hv : v ∈ D.R) (i : X) (hi : i ∈ D.A v) :
+  ∃ x, F.f i x ∧ x ≠ i ∧ (¬∃ j ∈ (D.A v).erase i, F.f j x) ∧ (¬∃ j ∈ D.B v, F.g j x) ∧ ¬∃ u, D.J.Adj v u ∧ x ∈ D.A u
+Relative.Stock.replace {X Y : Type} {D : Relative.Stock X Y} {F : Relative.System X Y} {p : ℕ} (m : D.Minimal F p)
+  (v : D.H) (L : Finset Y) (sub : L ⊆ D.B v) (pos : L.Nonempty) (K : Finset X) (small : K.card ≤ L.card) :
+  v ∈ D.R ∧
+    ∃ x, (∃ j ∈ L, F.g j x) ∧ (¬∃ i ∈ D.A v ∪ K, F.f i x) ∧ (¬∃ j ∈ D.B v \ L, F.g j x) ∧ ¬∃ u, D.J.Adj v u ∧ x ∈ D.A u
+Relative.Stock.two {X Y : Type} {D : Relative.Stock X Y} {F : Relative.System X Y} {p : ℕ} (m : D.Minimal F p)
+  {v u : D.H} (e : D.J.Adj v u) : (D.A v).card + (D.B v).card + (D.B u).card < p
+Relative.Stock.useful {X Y : Type} {D : Relative.Stock X Y} {F : Relative.System X Y} {p : ℕ} (m : D.Minimal F p)
+  (v u : D.H) (r : v ∈ D.R) (s : u ∈ D.R) (e : D.J.Adj v u) :
+  (∃ x ∈ D.A u, (¬∃ i ∈ D.A v, F.f i x) ∧ ¬∃ j ∈ D.B v, F.g j x) ∨
+    ∃ x ∈ D.A v, (¬∃ i ∈ D.A u, F.f i x) ∧ ¬∃ j ∈ D.B u, F.g j x
+Relative.System.inheritBound {X Y Z : Type} (F : Relative.System X Y) (G : Relative.System X Z) (p : ℕ)
+  (fg : ∀ (i x : X), F.f i x → G.f i x) (map : Y → X ⊕ Z)
+  (sub : ∀ (j : Y) (x : X), F.g j x → Sum.elim G.f G.g (map j) x) (ok : G.Bound p) : F.Bound p
+Relative.System.localOK {X Y : Type} (F : Relative.System X Y) {p : ℕ} {D : Relative.Stock X Y} (m : D.Minimal F p)
+  (v : D.H) (r : v ∈ D.R) (M : Finset X) (supply : ∀ x ∈ M, ∃ u, D.J.Adj v u ∧ x ∈ D.A u) : F.test (D.A v, D.B v) M
+Relative.System.necessary {X Y : Type} (F : Relative.System X Y) (p : ℕ) (h : F.Bound p) (A : Finset X) (B : Finset Y)
+  (all : ∀ (x : X), (∃ i ∈ A, F.f i x) ∨ ∃ j ∈ B, F.g j x) : p ≤ A.card + B.card
+Relative.System.nineCriterion {Y : Type} (F : Relative.System Relative.Saturation.X9 Y)
+  (symm : ∀ (i j : Relative.Saturation.X9), F.f i j → F.f j i) : F.Bound 4 ↔ F.SingleColumn
+Relative.System.repaired {X Y H : Type} [Fintype X] {p : ℕ} {F : Relative.System X Y} (ok : F.Bound p)
+  (J : SimpleGraph H) (R : Finset H) (Q : Finset ((X ⊕ Y) × H)) :
+  p * Relative.gamma (Relative.closed J) R ≤ Q.card + F.repairCost J R Q
+Relative.System.representatives {V H X Y : Type} {F : Relative.System X Y} {p : ℕ} (ok : F.Bound p) (G : SimpleGraph V)
+  (J : SimpleGraph H) (U : Finset V) (R : Finset H) (label : V → X ⊕ Y)
+  (rows : ∀ (x : X), ∃ u ∈ U, label u = Sum.inl x ∧ ∀ (v : V), Relative.closed G v u → Sum.elim F.f F.g (label v) x) :
+  p * Relative.gamma (Relative.closed J) R ≤ Relative.gamma (Relative.closed (G □ J)) (U ×ˢ R)
+Relative.System.supportBound {H X Y : Type} {F : Relative.System X Y} {p : ℕ} (ok : F.Bound p) (J : SimpleGraph H)
+  (R : Finset H) (Q : Finset ((X ⊕ Y) × H))
+  (cover : ∀ h ∈ R, ∀ (x : X), (∃ l, (l, h) ∈ Q ∧ Sum.elim F.f F.g l x) ∨ ∃ z, J.Adj h z ∧ (Sum.inl x, z) ∈ Q) :
+  p * Relative.gamma (Relative.closed J) R ≤ Q.card
+Relative.System.universal {X Y C : Type} [Fintype C] [DecidableEq C] (F : Relative.System X Y) [Nonempty C]
+  (color : X → C) (pick : Relative.State X Y → Finset C → C) (fill : Relative.State X Y → Finset C → Finset C)
+  (pass : (F.library color pick fill).Pass) (D : Relative.Stock X Y) (served : D.Cover F) :
+  Fintype.card C * Relative.gamma (Relative.closed D.J) D.R ≤ D.cost
+Relative.Table.applyTable.{u_1, u_2, u_3, u_4} {S : Type u_1} {X : Type u_2} {C : Type u_3} {H : Type u_4}
+  [DecidableEq C] [Fintype C] (D : Relative.Table S X C) [Fintype H] [Nonempty C] (ok : D.Pass) (J : SimpleGraph H)
+  (R : Finset H) (A : H → S) (valid : ∀ v ∈ R, D.valid (A v))
+  (compat : ∀ v ∈ R, ∀ u ∈ R, J.Adj v u → D.compat (A v) (A u))
+  (supply : ∀ v ∈ R, ∀ (x : X), ¬D.hor (A v) x → ∃ u, J.Adj v u ∧ D.row (A u) x) :
+  Fintype.card C * Relative.gamma (Relative.closed J) R ≤ ∑ v, D.w (A v)
+Relative.baseOK : Relative.safe Relative.base [4, 9, 10, 7, 8, 2, 6, 5, 1, 0, 3] 5 0 = true
+Relative.omissions.{u_1, u_2} {H : Type u_1} {C : Type u_2} [DecidableEq C] [Nonempty C] (E : H → H → Prop)
+  (symm : ∀ (u v : H), E u v → E v u) (irr : ∀ (u : H), ¬E u u) (D : Finset H) (T : H → Finset C)
+  (link : ∀ v ∈ D, ∃ u ∈ D, E v u) (pair : ∀ v ∈ D, ∀ u ∈ D, E v u → 1 < (T v ∩ T u).card) :
+  ∃ f, ∀ v ∈ D, f v ∈ T v ∧ ∃ u ∈ D, E v u ∧ f v ∈ T u ∧ f v ≠ f u
+Relative.repairFour {H Y : Type} (F : Relative.System Relative.Saturation.X9 Y)
+  (symm : ∀ (i j : Relative.Saturation.X9), F.f i j → F.f j i) (rank : F.SingleColumn) (J : SimpleGraph H)
+  (R : Finset H) (Q : Finset ((Relative.Saturation.X9 ⊕ Y) × H)) :
+  4 * Relative.gamma (Relative.closed J) R ≤ Q.card + F.repairCost J R Q
+Relative.safeSound {m : ℕ} (P : Fin m → ℕ) (order : List ℕ) (k mask : ℕ) (s : Finset (Fin m))
+  (ok : Relative.safe P order k mask = true)
+  (cover : ∀ x ∈ order, mask.testBit x = true ∨ ∃ i ∈ s, (P i).testBit x = true) : k ≤ s.card
+Relative.sharpFour {H Y : Type} (g : Y → Relative.Four.X → Prop) (R : Finset H) :
+  ∃ Q, Q.card = 3 * R.card ∧ (Relative.Four.sys g).repairCost ⊥ R Q = R.card
+Relative.sharpRepair {H Y X : Type} [Fintype X] (F : Relative.System X Y) (B : Finset (X ⊕ Y)) (x : X)
+  (hit : ∀ (y : X), (∃ i ∈ B, Sum.elim F.f F.g i y) ↔ y ≠ x) (R : Finset H) :
+  Relative.gamma (Relative.closed ⊥) R = R.card ∧ F.repairCost ⊥ R (B ×ˢ R) = R.card

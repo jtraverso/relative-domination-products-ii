@@ -1,0 +1,6 @@
+.lake/
+*.olean*
+*.ilean
+*.ir
+*.trace
+__pycache__/
