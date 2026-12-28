@@ -1,1 +1,0 @@
-valid	complete	lp_dual	f668a10717c3b8d8	reception.json	EXACT rational arithmetic, no tolerances: optimum = 39/8

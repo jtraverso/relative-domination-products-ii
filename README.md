@@ -1,43 +1,9 @@
-# Relative domination in Cartesian products at ranks four and five
+# Research notes for Paper II
 
-**Juan Pablo Traverso Gianini · Preprint 1.0 · December 27, 2026**
+**Domination in Cartesian Products** · Juan Pablo Traverso Gianini
 
-[github.com/jtraverso/relative-domination-products-ii](https://github.com/jtraverso/relative-domination-products-ii) · [alphaXiv](https://www.alphaxiv.org/abs/2612.relative-domination-cartesian-products) · [DOI 10.5281/zenodo.25701212](https://doi.org/10.5281/zenodo.25701212)
+[How many rank-five libraries suffice?](fixed-label-libraries/README.md) examines containment with fixed row labels. Six libraries cover the original thirteen requests, and 36 cover a larger class. Both counts are optimal even with rational weights. Two triples differing in one row illustrate the limits of the tests.
 
-The version DOI is reserved. The Zenodo record will resolve after deposit.
+[Finite checks and Lean proofs](fixed-label-libraries/VERIFICATION.md) · [Paper II, Preprint 1.0](https://github.com/jtraverso/relative-domination-products-ii/blob/db4c465bb869d56bfec6e8a9d4f598453899dd96/preprints/RELATIVE_DOMINATION/01_manuscript/relative_domination_en.md)
 
-**Domination in Cartesian Products · Paper II** · [Paper I](https://github.com/jtraverso/two-domination-demands) · [Verification record](publication/AUDIT.md)
-
-Suppose nine specified vertices need at least four centers. Covering those vertices in every column of a finite set $R$ costs at least $4\gamma_H(R)$ placements, even when the centers can lie outside the specified rows. The result also applies inside a larger target rectangle.
-
-For a fixed eleven-row system, adding exterior providers preserves coefficient five exactly when the one-column covering number stays five. On the original system, integral reception, fractional reception, and the optimal product coefficient give three different values.
-
-$$
-4 < \frac{39}{8} < 5.
-$$
-
-The comparison uses tests supported on the target rows. It leaves the general conjecture of Vizing open.
-
-## Read the paper / Leer el artículo
-
-| Document | PDF | Markdown | LaTeX |
-|---|---|---|---|
-| Paper II · American English | [PDF](preprints/RELATIVE_DOMINATION/01_manuscript/relative_domination_en.pdf) | [Text](preprints/RELATIVE_DOMINATION/01_manuscript/relative_domination_en.md) | [Source](preprints/RELATIVE_DOMINATION/01_manuscript/relative_domination_en.tex) |
-| Lean companion | [PDF](preprints/RELATIVE_DOMINATION/05_formalization/companion_en.pdf) | [Text](preprints/RELATIVE_DOMINATION/05_formalization/companion_en.md) | [Source](preprints/RELATIVE_DOMINATION/05_formalization/companion_en.tex) |
-| Guía de Lean en español | [PDF](preprints/RELATIVE_DOMINATION/05_formalization/companion_es.pdf) | [Texto](preprints/RELATIVE_DOMINATION/05_formalization/companion_es.md) | [Fuente](preprints/RELATIVE_DOMINATION/05_formalization/companion_es.tex) |
-
-The article is in American English. A full Spanish translation is pending. Both guides refer to the same [frozen Lean project](preprints/RELATIVE_DOMINATION/05_formalization/FREEZE.md).
-
-## Check the proofs
-
-Begin with the [statement map](preprints/RELATIVE_DOMINATION/02_validation/MANUSCRIPT-COVERAGE.md) and [mathematical review](preprints/RELATIVE_DOMINATION/02_validation/mathematical-review.md). The [root module](preprints/RELATIVE_DOMINATION/05_formalization/lean/PaperII.lean) imports the proofs. For the exact indexed version of Theorem 2(2), see its last two theorems. The [bibliographic review](preprints/RELATIVE_DOMINATION/02_validation/references.md) records the overlap with previous work.
-
-Run the following from the repository root with Python 3.10 or later.
-
-```sh
-python3 -B scripts/verify_release.py
-```
-
-This checks the saved evidence, integrity, and finite examples. For a new kernel build follow the [Lean instructions](preprints/RELATIVE_DOMINATION/05_formalization/lean/README.md). A separate [Lean ZIP](preprints/RELATIVE_DOMINATION/05_formalization/relative-domination-lean-v1.0.zip) includes all local source and input files.
-
-[Repository structure](REPOSITORY_STRUCTURE.md) · [Citation](CITATION.md) · [Licenses](LICENSE.md) · [Attribution](NOTICE.md) · [Changes](RELEASE_NOTES.md)
+These research materials supplement the frozen edition. They have their own [checksums](SHA256SUMS). The original explanatory text is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean and Python code is available under the [Apache License, Version 2.0](LICENSE). The finite data come from the [Paper II project](https://github.com/jtraverso/relative-domination-products-ii/blob/db4c465bb869d56bfec6e8a9d4f598453899dd96/preprints/RELATIVE_DOMINATION/05_formalization/lean/README.md). See [attribution](NOTICE.md).

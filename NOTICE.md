@@ -1,5 +1,5 @@
 # Attribution
 
-Juan Pablo Traverso Gianini · [ORCID 0009-0003-6068-4096](https://orcid.org/0009-0003-6068-4096).
+Copyright © 2026 Juan Pablo Traverso Gianini · [ORCID](https://orcid.org/0009-0003-6068-4096)
 
-Lean and Mathlib are external dependencies. The proof does not import the Certo Math certificate. The manuscript describes the use of ChatGPT/Codex, Claude, Gemini, and Certo Math. ChatGPT/Codex also assisted with the companion guides, translation of the guide, and assembly of this edition.
+The data are extracted from the author's [Paper II Lean project](https://github.com/jtraverso/relative-domination-products-ii/blob/db4c465bb869d56bfec6e8a9d4f598453899dd96/preprints/RELATIVE_DOMINATION/05_formalization/lean/README.md), revision `db4c465bb869d56bfec6e8a9d4f598453899dd96`. The supplementary module adapts the weighted argument in [Optimized.lean](https://github.com/jtraverso/relative-domination-products-ii/blob/db4c465bb869d56bfec6e8a9d4f598453899dd96/preprints/RELATIVE_DOMINATION/05_formalization/lean/Optimized.lean) to a general separated family and applies it to both collections. The published project and its dependencies are distributed separately. See the [original license terms](https://github.com/jtraverso/relative-domination-products-ii/blob/db4c465bb869d56bfec6e8a9d4f598453899dd96/LICENSE.md) and the [verification guide](fixed-label-libraries/VERIFICATION.md).

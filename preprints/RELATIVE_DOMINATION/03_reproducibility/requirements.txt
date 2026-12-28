@@ -1,2 +1,0 @@
-# The verification scripts use the Python 3.10+ standard library.
-# The optional optimizer replay uses the standalone Certo Math 0.40.0 CLI.

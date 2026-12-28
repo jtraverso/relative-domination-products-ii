@@ -1,5 +1,0 @@
-# Editorial checks
-
-The canonical text is the American English manuscript. The series and its first paper are identified in the introduction. Section 3 has the corrected article. Real and exterior selections use I and J, retained colors in Section 5.3 use Φ with a column subscript, and provider tags in Section 7.1 use T. The joint budget in Auxiliary Lemma A is expressed mathematically. The forward pointer to Table 1 and the section plan are explicit. Unused trace vertices are explained in the source map. Lemma 10 makes the positive integer denominator explicit.
-
-Pages 15–16 show the two sides of the fractional calculation, including the repeated singleton, the sum 39, and the factor eight. The bibliography adds the 2015 proof without changing the previous numbering. The acknowledgments and computational disclosure retain the series conventions. The frozen text cites Paper I by its public repository. Public links for Paper II are inserted during release preparation. The final mask of the nine-row example is 256 in the source, the reading copy, and the PDF.
